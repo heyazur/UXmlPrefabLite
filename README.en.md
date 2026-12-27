@@ -12,29 +12,9 @@ Edit one line, save, and the prefab rebuilds — no dragging nodes in the Hierar
 
 ---
 
-## 1. Installation
+## 1. Your first prefab in five minutes
 
-Recommended: install via Unity Package Manager (Unity 2021.3 LTS or newer):
-
-* **Menu**: `Window > Package Manager` → `+` → `Add package from git URL...`, then enter
-  `https://github.com/heyazur/UXmlPrefabLite.git#v1.0.0`
-* **Or add to `Packages/manifest.json`** under `dependencies`:
-
-  ```json
-  "com.azur.uxp.lite": "https://github.com/heyazur/UXmlPrefabLite.git#v1.0.0"
-  ```
-
-* **Offline / manual**: download this repository into `Assets/UXMLPrefabLite/`, or use
-  `Add package from tarball...` in Package Manager with a `.tgz`.
-
-> Pin the `#v1.0.0` tag: without it Unity tracks the latest `main` commit, which may change behavior in an existing project.
-> Pro and Lite cannot be installed together — remove this package before upgrading to Pro.
-
----
-
-## 2. Your first prefab in five minutes
-
-1. Create a project and install this package as described above.
+1. Create a project and import this package (it installs to `Assets/UXMLPrefabLite/`).
 2. Create `UI/Source`, `UI/Generated` and `UI/Art` under `Assets/` — or simply copy `Samples~/UI` into `Assets/UI`.
 3. Create `UI/Source/MyPanel.xml`:
 
@@ -68,7 +48,7 @@ You can also use `Tools > UXML Prefab > Generate Window (XML to Prefab)` to sear
 
 ---
 
-## 3. What Lite includes
+## 2. What Lite includes
 
 | Capability | Details |
 | :--- | :--- |
@@ -85,7 +65,7 @@ You can also use `Tools > UXML Prefab > Generate Window (XML to Prefab)` to sear
 
 ---
 
-## 4. What Lite omits (available in Pro)
+## 3. What Lite omits (available in Pro)
 
 | Capability | Pro |
 | :--- | :--- |
@@ -107,7 +87,7 @@ over as-is. See `Documentation~/UpgradeFromLite.md` in the Pro package. Do not i
 
 ---
 
-## 5. Package layout
+## 4. Package layout
 
 ```text
 Assets/UXMLPrefabLite/
@@ -119,7 +99,7 @@ Assets/UXMLPrefabLite/
 ├── Documentation~/
 │   ├── UserGuide.md                 # Syntax / preview / troubleshooting
 │   └── AIPromptSpec.md              # Ready-to-paste prompts
-├── Samples~/UI/{Demo.unity,Source,Generated,Art}
+├── Samples~/UI/{Source,Fragments,Art}
 └── Editor/
     ├── Azur.UXP.Lite.Editor.asmdef
     ├── UXP.xsd
@@ -130,7 +110,7 @@ Assets/UXMLPrefabLite/
 
 ---
 
-## 6. Support
+## 5. Support
 
 * Troubleshooting checklist: `Documentation~/UserGuide.md`, chapter 6
 * When asking for help, include: Unity version, the XML snippet, and Console lines starting with `[UXML Prefab]`
@@ -138,10 +118,10 @@ Assets/UXMLPrefabLite/
 
 ---
 
-## 7. License
+## 6. License
 
-This asset is distributed through the Unity Asset Store, and the Lite repository on GitHub is
-provided under the same terms: the **Unity Asset Store End User License Agreement (EULA)**: <https://unity.com/legal/as-terms>.
+This asset is distributed through the Unity Asset Store under the
+**Unity Asset Store End User License Agreement (EULA)**: <https://unity.com/legal/as-terms>.
 Lite applies no additional or substitute terms.
 
 * Full terms: `LICENSE.md`; third-party components: `Third-Party Notices.txt` (this package bundles no third-party content);

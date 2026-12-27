@@ -4,16 +4,10 @@
 
 ```text
 Assets/UI/
-├── Demo.unity   # 演示场景：已挂载 Generated/Sample_BasicPanel.prefab
 ├── Source/      # XML 源文件（保存即自动生成 Prefab）
 ├── Art/         # 占位切图（Sprite，九宫格 Border 已设好）
-└── Generated/   # 生成物目录；随示例附带 Sample_BasicPanel.prefab 供演示场景挂载
+└── Generated/   # 生成物目录，首次生成时自动创建
 ```
-
-`Demo.unity` 是随示例分发的演示场景：已挂载由 `Source/Sample_BasicPanel.xml` 生成的
-`Generated/Sample_BasicPanel.prefab`（切图引用已对齐 `Art/` 的 GUID），打开即可看到实际界面；
-场景里的 `Panel` 是默认隐藏的 Setup steps，启用即可查看生成步骤。Prefab 不参与 XML 生成，
-可随 `UI/` 一起复制。
 
 | 文件 | 演示点 |
 | :--- | :--- |

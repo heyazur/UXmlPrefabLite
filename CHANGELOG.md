@@ -10,11 +10,6 @@
 
 ### Added
 
-- **补充演示场景。** 新增 `Samples~/UI/Demo.unity`（带 `.unity.meta`）以及随示例分发的
-  `Samples~/UI/Generated/Sample_BasicPanel.prefab`（带 `.prefab.meta`）：场景中已挂载由
-  `Source/Sample_BasicPanel.xml` 生成的 `Sample_BasicPanel`，并保留默认隐藏的 Setup steps 面板；
-  打包脚本同步保留 `.unity.meta` / `.prefab.meta`，满足 Asset Store 的 Check Demo Scenes 校验。
-
 **生成主链路**
 
 - 三阶段确定性构建（树 → 组件 → 属性），同一份 XML 反复生成得到字节一致的 Prefab；
