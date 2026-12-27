@@ -12,9 +12,34 @@ Edit one line, save, and the prefab rebuilds — no dragging nodes in the Hierar
 
 ---
 
-## 1. Your first prefab in five minutes
+## 1. Installation
 
-1. Create a project and import this package (it installs to `Assets/UXMLPrefabLite/`).
+Recommended: install via Unity Package Manager (Unity 2021.3 LTS or newer):
+
+* **Menu**: `Window > Package Manager` → `+` → `Add package from git URL...`, then enter
+  `https://github.com/heyazur/UXmlPrefabLite.git#v1.0.0?path=com.azur.uxp.lite`
+* **Or add to `Packages/manifest.json`** under `dependencies`:
+
+  ```json
+  "com.azur.uxp.lite": "https://github.com/heyazur/UXmlPrefabLite.git#v1.0.0?path=com.azur.uxp.lite"
+  ```
+
+* **Offline / tarball**: download `com.azur.uxp.lite-1.0.0.tgz` from the
+  [v1.0.0 Release](https://github.com/heyazur/UXmlPrefabLite/releases/tag/v1.0.0) and use
+  `Add package from tarball...`, or reference a local file in `manifest.json`:
+  `"com.azur.uxp.lite": "file:<path>/com.azur.uxp.lite-1.0.0.tgz"`.
+* **Manual copy**: place the `com.azur.uxp.lite/` directory (or the extracted tarball) under
+  `Assets/UXMLPrefabLite/` in your project.
+
+> The package lives in the `com.azur.uxp.lite/` subfolder of this repository, so the Git URL must
+> include `?path=com.azur.uxp.lite`. Pin `#v1.0.0` to avoid tracking future `main` commits.
+> Pro and Lite cannot be installed together — remove this package before upgrading to Pro.
+
+---
+
+## 2. Your first prefab in five minutes
+
+1. Create a project and install this package (it installs to `Assets/UXMLPrefabLite/`).
 2. Create `UI/Source`, `UI/Generated` and `UI/Art` under `Assets/` — or simply copy `Samples~/UI` into `Assets/UI`.
 3. Create `UI/Source/MyPanel.xml`:
 
@@ -48,7 +73,7 @@ You can also use `Tools > UXML Prefab > Generate Window (XML to Prefab)` to sear
 
 ---
 
-## 2. What Lite includes
+## 3. What Lite includes
 
 | Capability | Details |
 | :--- | :--- |
@@ -65,7 +90,7 @@ You can also use `Tools > UXML Prefab > Generate Window (XML to Prefab)` to sear
 
 ---
 
-## 3. What Lite omits (available in Pro)
+## 4. What Lite omits (available in Pro)
 
 | Capability | Pro |
 | :--- | :--- |
@@ -87,42 +112,54 @@ over as-is. See `Documentation~/UpgradeFromLite.md` in the Pro package. Do not i
 
 ---
 
-## 4. Package layout
+## 5. Repository & package layout
+
+The repository root holds documentation and licenses; `com.azur.uxp.lite/` is the complete UPM package
+and is byte-for-byte identical to the build output `dist/com.azur.uxp.lite` (including all `.meta` files,
+the demo scene and the generated prefab):
 
 ```text
-Assets/UXMLPrefabLite/
-├── package.json
-├── README.md                        # Chinese
-├── README.en.md                     # This file (English)
-├── CHANGELOG.md
-├── AI_SPEC.md                       # Machine-readable spec for AI agents
-├── Documentation~/
-│   ├── UserGuide.md                 # Syntax / preview / troubleshooting
-│   └── AIPromptSpec.md              # Ready-to-paste prompts
-├── Samples~/UI/{Source,Fragments,Art}
-└── Editor/
-    ├── Azur.UXP.Lite.Editor.asmdef
-    ├── UXP.xsd
-    ├── Core/                        # Compiler / whitelist / settings / watcher / edition boundary
-    ├── Localization/                # Editor text (ed.* keys) + [LHeader] / [LTooltip]
-    └── Preview/                     # Off-screen rendering + read-only preview + Inspector preview + XSD
+UXmlPrefabLite/
+├── README.md / README.en.md             # This guide: intro / installation / usage
+├── LICENSE.md / LICENSE-EN.md           # MIT License (Chinese notes / English)
+├── .gitignore / .gitattributes
+└── com.azur.uxp.lite/                   # UPM package root (contains package.json)
+    ├── package.json
+    ├── README.md / README.en.md
+    ├── LICENSE.md / LICENSE.en.md
+    ├── CHANGELOG.md
+    ├── AI_SPEC.md                       # Machine-readable spec for AI agents
+    ├── Third-Party Notices.txt
+    ├── Documentation~/
+    │   ├── UserGuide.md                 # Syntax / preview / troubleshooting
+    │   └── AIPromptSpec.md              # Ready-to-paste prompts
+    ├── Samples~/UI/{Demo.unity,Source,Generated,Art}
+    └── Editor/
+        ├── Azur.UXP.Lite.Editor.asmdef
+        ├── UXP.xsd
+        ├── Core/                        # Compiler / whitelist / settings / watcher / edition boundary
+        ├── Localization/                # Editor text (ed.* keys) + [LHeader] / [LTooltip]
+        └── Preview/                     # Off-screen rendering + read-only preview + Inspector preview + XSD
 ```
 
 ---
 
-## 5. Support
+## 6. Support
 
-* Troubleshooting checklist: `Documentation~/UserGuide.md`, chapter 6
+* Troubleshooting checklist: `com.azur.uxp.lite/Documentation~/UserGuide.md`, chapter 6
 * When asking for help, include: Unity version, the XML snippet, and Console lines starting with `[UXML Prefab]`
 * Contact: azur.devlab@gmail.com
 
 ---
 
-## 6. License
+## 7. License
 
-This asset is distributed through the Unity Asset Store under the
-**Unity Asset Store End User License Agreement (EULA)**: <https://unity.com/legal/as-terms>.
-Lite applies no additional or substitute terms.
+**UXML Prefab Lite** is released under the **MIT License**: you may use, copy, modify, merge,
+publish, distribute, sublicense and sell copies, including for commercial use, provided that the
+copyright notice and this permission notice are included in all copies or substantial portions.
 
-* Full terms: `LICENSE.md`; third-party components: `Third-Party Notices.txt` (this package bundles no third-party content);
-* XML and prefabs you produce with this asset are yours and may be used freely in commercial projects.
+* Full terms: `LICENSE.md` (中文, with scope clarification) and `LICENSE-EN.md` (English) at the
+  repository root; the package's `LICENSE.md` / `LICENSE.en.md` carry the same terms. Third-party
+  components: `Third-Party Notices.txt` (this package bundles no third-party content);
+* XML and prefabs you produce with this asset are yours and may be used freely in commercial projects;
+* The full edition, UXML Prefab Pro, is distributed under the Unity Asset Store EULA — see its `LICENSE.md`.

@@ -11,7 +11,29 @@
 
 ---
 
-## 1. 五分钟跑通第一个 Prefab
+## 1. 安装
+
+推荐通过 Unity Package Manager 接入（Unity 2021.3 LTS 及以上）：
+
+* **菜单安装**：`Window > Package Manager` → `+` → `Add package from git URL...`，填入
+  `https://github.com/heyazur/UXmlPrefabLite.git#v1.0.0?path=com.azur.uxp.lite`
+* **或写入 `Packages/manifest.json`** 在 `dependencies` 中添加一行：
+
+  ```json
+  "com.azur.uxp.lite": "https://github.com/heyazur/UXmlPrefabLite.git#v1.0.0?path=com.azur.uxp.lite"
+  ```
+
+* **离线 / tarball**：从 [v1.0.0 Release](https://github.com/heyazur/UXmlPrefabLite/releases/tag/v1.0.0)
+  下载 `com.azur.uxp.lite-1.0.0.tgz`，在 Package Manager 用 `Add package from tarball...` 导入；
+  或在 `manifest.json` 中写本地路径 `"com.azur.uxp.lite": "file:<path>/com.azur.uxp.lite-1.0.0.tgz"`。
+* **手动复制**：把 `com.azur.uxp.lite/` 目录（或解压后的 tgz）放到工程 `Assets/UXMLPrefabLite/` 下。
+
+> 包位于仓库的 `com.azur.uxp.lite/` 子目录，因此 Git URL 必须带 `?path=com.azur.uxp.lite`。
+> 固定 `#v1.0.0` 标签可避免跟随 `main` 后续变更；Lite 与 Pro 不能同时安装。
+
+---
+
+## 2. 五分钟跑通第一个 Prefab
 
 1. 新建工程，导入本包（目录为 `Assets/UXMLPrefabLite/`）。
 2. 在 `Assets/` 下建 `UI/Source`、`UI/Generated`、`UI/Art` 三个目录（或直接复制 `Samples~/UI` 到 `Assets/UI`）。
@@ -47,7 +69,7 @@
 
 ---
 
-## 2. Lite 版包含什么
+## 3. Lite 版包含什么
 
 | 能力 | 说明 |
 | :--- | :--- |
@@ -64,7 +86,7 @@
 
 ---
 
-## 3. Lite 不含什么（Pro 版提供）
+## 4. Lite 不含什么（Pro 版提供）
 
 | 能力 | Pro |
 | :--- | :--- |
@@ -86,42 +108,51 @@
 
 ---
 
-## 4. 目录结构
+## 5. 仓库与包结构
+
+根目录放仓库说明、安装指南与许可证；`com.azur.uxp.lite/` 是完整的 UPM 包目录，与构建输出
+`dist/com.azur.uxp.lite` 逐字节一致（包含全部 `.meta`、演示场景与生成物 Prefab）：
 
 ```text
-Assets/UXMLPrefabLite/
-├── package.json
-├── README.md
-├── README.en.md                     # 英文版
-├── CHANGELOG.md
-├── AI_SPEC.md                       # 给 AI 的机器可读规格
-├── Documentation~/
-│   ├── UserGuide.md                 # 语法 / 预览 / 排错
-│   └── AIPromptSpec.md              # 可直接复制给 AI 的提示词
-├── Samples~/UI/{Demo.unity,Source,Generated,Art}
-└── Editor/
-    ├── Azur.UXP.Lite.Editor.asmdef
-    ├── UXP.xsd
-    ├── Core/                        # 转换器 / 白名单 / 配置 / 监听 / 版本边界
-    ├── Localization/                # 编辑器界面文案（ed.* key）+ [LHeader] / [LTooltip]
-    └── Preview/                     # 离屏渲染 + 只读预览 + Inspector 预览 + XSD 校验
+UXmlPrefabLite/
+├── README.md / README.en.md             # 本文件：介绍 / 安装 / 使用说明
+├── LICENSE.md / LICENSE-EN.md           # MIT 许可证（中文说明 / English）
+├── .gitignore / .gitattributes
+└── com.azur.uxp.lite/                   # UPM 包目录（package.json 所在处）
+    ├── package.json
+    ├── README.md / README.en.md
+    ├── LICENSE.md / LICENSE.en.md
+    ├── CHANGELOG.md
+    ├── AI_SPEC.md                       # 给 AI 的机器可读规格
+    ├── Third-Party Notices.txt
+    ├── Documentation~/
+    │   ├── UserGuide.md                 # 语法 / 预览 / 排错
+    │   └── AIPromptSpec.md              # 可直接复制给 AI 的提示词
+    ├── Samples~/UI/{Demo.unity,Source,Generated,Art}
+    └── Editor/
+        ├── Azur.UXP.Lite.Editor.asmdef
+        ├── UXP.xsd
+        ├── Core/                        # 转换器 / 白名单 / 配置 / 监听 / 版本边界
+        ├── Localization/                # 编辑器界面文案（ed.* key）+ [LHeader] / [LTooltip]
+        └── Preview/                     # 离屏渲染 + 只读预览 + Inspector 预览 + XSD 校验
 ```
 
 ---
 
-## 5. 技术支持
+## 6. 技术支持
 
-* 排错清单：`Documentation~/UserGuide.md` 第 6 章
+* 排错清单：`com.azur.uxp.lite/Documentation~/UserGuide.md` 第 6 章
 * 提问请附：Unity 版本、XML 片段、Console 里 `[UXML Prefab]` 开头的日志
 * 反馈邮箱：azur.devlab@gmail.com
 
 ---
 
-## 6. 授权
+## 7. 授权
 
-本资源随 Unity Asset Store 分发，授权条款为 **Unity Asset Store 最终用户许可协议（EULA）**：
-<https://unity.com/legal/as-terms>。Lite 版同样不附加任何额外或替代条款。
+本资源（**UXML Prefab Lite**）以 **MIT License** 开源发布：可自由使用、修改、复制、
+合并、发布、再分发与商用，只需在副本或实质性部分中保留版权声明与许可声明。
 
-* 完整条款见包内 `LICENSE.md`；第三方组件清单见 `Third-Party Notices.txt`（本包不含第三方内容）；
-* 基于本资源产出的 XML / Prefab 归你所有，可自由用于商业项目。
-
+* 完整条款见仓库根目录 `LICENSE.md`（中文，含适用范围说明）与 `LICENSE-EN.md`（English），
+  包内 `LICENSE.md` / `LICENSE.en.md` 为相同条款；第三方组件清单见 `Third-Party Notices.txt`（本包不含第三方内容）；
+* 基于本资源产出的 XML / Prefab 归你所有，可自由用于商业项目；
+* 完整版 UXML Prefab Pro 另行遵循 Unity Asset Store EULA，详见 Pro 包内 `LICENSE.md`。

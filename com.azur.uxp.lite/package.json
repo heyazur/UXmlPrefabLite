@@ -19,8 +19,8 @@
         "email": "azur.devlab@gmail.com",
         "url": "https://assetstore.unity.com/packages/tools/gui/uxml-prefab"
     },
-    "license": "Unity Asset Store EULA",
-    "licensesUrl": "https://unity.com/legal/as-terms",
+    "license": "MIT",
+    "licensesUrl": "https://opensource.org/licenses/MIT",
     "dependencies": {
         "com.unity.ugui": "1.0.0"
     },
