@@ -1,0 +1,34 @@
+{
+    "name": "com.azur.uxp.lite",
+    "displayName": "UXML Prefab Lite",
+    "version": "1.0.0",
+    "unity": "2021.3",
+    "unityRelease": "0f1",
+    "description": "免费版：XML 版式 → 离屏预览 → 确定性生成 UGUI Prefab 的核心链路，含手动生成窗口、只读预览、Inspector 实时预览、XSD 校验与 AI 规格。基础组件开箱可用；完整版补齐三栏微调、格式无损回写、撤销、组合模板、多语言与批处理。仅 Editor 编译，零运行时依赖。",
+    "keywords": [
+        "ui",
+        "ugui",
+        "prefab",
+        "xml",
+        "layout",
+        "editor",
+        "free"
+    ],
+    "author": {
+        "name": "Azur",
+        "email": "azur.devlab@gmail.com",
+        "url": "https://assetstore.unity.com/packages/tools/gui/uxml-prefab"
+    },
+    "license": "Unity Asset Store EULA",
+    "licensesUrl": "https://unity.com/legal/as-terms",
+    "dependencies": {
+        "com.unity.ugui": "1.0.0"
+    },
+    "samples": [
+        {
+            "displayName": "Demo UI (XML Sources)",
+            "description": "一份可直接生成的 XML 样例 + 中性色九宫格切图 / 图标。导入后把 UI 目录放到 Assets/ 下即可运行。",
+            "path": "Samples~/UI"
+        }
+    ]
+}

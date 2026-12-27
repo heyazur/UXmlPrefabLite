@@ -1,0 +1,2109 @@
+{
+  "entries": [
+    {
+      "key": "ed.settings.art-folder",
+      "chinese": "美术目录",
+      "english": "Art folder"
+    },
+    {
+      "key": "ed.settings.art-folder.label",
+      "chinese": "切图 / 美术目录",
+      "english": "Sprites / art folder"
+    },
+    {
+      "key": "ed.settings.art-folder.tooltip",
+      "chinese": "切图 / 美术资源目录，供 nine-slice、图集工具使用",
+      "english": "Sprites / art folder used by nine-slice and atlas tooling"
+    },
+    {
+      "key": "ed.settings.auto-generate-on-save.label",
+      "chinese": "保存时自动生成",
+      "english": "Generate on save"
+    },
+    {
+      "key": "ed.settings.auto-generate-on-save.tooltip",
+      "chinese": "保存源目录中的 XML 时自动重新生成 Prefab",
+      "english": "Regenerate the prefab automatically when an XML in the source folder is saved"
+    },
+    {
+      "key": "ed.settings.build-language.label",
+      "chinese": "生成语言",
+      "english": "Build language"
+    },
+    {
+      "key": "ed.settings.build-language.tooltip",
+      "chinese": "语言表表头中的列名，例如 zh-Hans / en",
+      "english": "Column name in the language table header, e.g. zh-Hans / en"
+    },
+    {
+      "key": "ed.settings.builtin-defaults",
+      "chinese": "内置默认值",
+      "english": "Built-in defaults"
+    },
+    {
+      "key": "ed.settings.create-settings-asset",
+      "chinese": "创建配置文件",
+      "english": "Create Settings Asset"
+    },
+    {
+      "key": "ed.settings.custom-components-help",
+      "chinese": "把项目里的 UI 脚本加进白名单，即可在 XML 中用 type=\"MyWidget\" 或 <MyWidget/> 挂载。",
+      "english": "Add project UI scripts to the allow-list, then mount them in XML with type=\"MyWidget\" or <MyWidget/>."
+    },
+    {
+      "key": "ed.settings.custom-component.category.label",
+      "chinese": "分组",
+      "english": "Group"
+    },
+    {
+      "key": "ed.settings.custom-component.category.tooltip",
+      "chinese": "检查器分组，例如 项目组件",
+      "english": "Inspector group, e.g. Project Components"
+    },
+    {
+      "key": "ed.settings.custom-component.name.label",
+      "chinese": "元素名",
+      "english": "Element name"
+    },
+    {
+      "key": "ed.settings.custom-component.name.tooltip",
+      "chinese": "XML 中使用的元素名 / type 名；留空则取类型短名",
+      "english": "Element / type name used in XML; leave empty to use the type's short name"
+    },
+    {
+      "key": "ed.settings.custom-component.note.label",
+      "chinese": "说明",
+      "english": "Note"
+    },
+    {
+      "key": "ed.settings.custom-component.note.tooltip",
+      "chinese": "可选说明，显示在检查器与日志里",
+      "english": "Optional note shown in the inspector and log"
+    },
+    {
+      "key": "ed.settings.custom-component.type.label",
+      "chinese": "类型",
+      "english": "Type"
+    },
+    {
+      "key": "ed.settings.custom-component.type.tooltip",
+      "chinese": "完整类型名，例如 Game.UI.MyWidget；也接受 程序集名/类型名",
+      "english": "Full type name, e.g. Game.UI.MyWidget; assembly-name/type-name is also accepted"
+    },
+    {
+      "key": "ed.settings.custom-components.tooltip",
+      "chinese": "额外注册的组件类型，可被 type= 与同名元素使用",
+      "english": "Extra component types usable via type= and same-name elements"
+    },
+    {
+      "key": "ed.settings.default-font.label",
+      "chinese": "默认字体",
+      "english": "Default font"
+    },
+    {
+      "key": "ed.settings.default-font.tooltip",
+      "chinese": "Legacy Text 的默认字体；留空使用 Unity 内置字体",
+      "english": "Default font for Legacy Text; leave empty for Unity's built-in font"
+    },
+    {
+      "key": "ed.settings.default-tmp-font.label",
+      "chinese": "TMP 默认字体",
+      "english": "Default TMP font"
+    },
+    {
+      "key": "ed.settings.default-tmp-font.tooltip",
+      "chinese": "TextMeshPro 的默认字体资产（TMP_FontAsset）",
+      "english": "Default TextMeshPro font asset (TMP_FontAsset)"
+    },
+    {
+      "key": "ed.settings.editor-language.label",
+      "chinese": "界面语言",
+      "english": "Editor language"
+    },
+    {
+      "key": "ed.settings.editor-language.tooltip",
+      "chinese": "只影响插件编辑器界面；生成的 Prefab 文字用下面的语言表",
+      "english": "Affects this plugin's editor UI only; prefab text uses the language table below"
+    },
+    {
+      "key": "ed.settings.export-keys-csv",
+      "chinese": "导出词条 CSV",
+      "english": "Export Keys CSV"
+    },
+    {
+      "key": "ed.settings.export-prompt-config",
+      "chinese": "导出默认提示词配置",
+      "english": "Export Default Prompt Config"
+    },
+    {
+      "key": "ed.settings.language-table.label",
+      "chinese": "语言表 CSV",
+      "english": "Language Table CSV"
+    },
+    {
+      "key": "ed.settings.language-table.tooltip",
+      "chinese": "语言表 CSV（key,zh-Hans,en...），留空则不启用 textKey 解析",
+      "english": "Language table CSV (key,zh-Hans,en...); leave empty to ignore textKey"
+    },
+    {
+      "key": "ed.settings.no-settings-asset",
+      "chinese": "当前工程还没有配置文件，正在使用内置默认值：",
+      "english": "This project has no settings asset yet; built-in defaults are in use:"
+    },
+    {
+      "key": "ed.settings.off-generate-manually-menu-window",
+      "chinese": "关闭后仍可通过菜单或窗口手动生成",
+      "english": "When off, generate manually from the menu or window"
+    },
+    {
+      "key": "ed.settings.off-source-xml-shows-read-only",
+      "chinese": "关闭后源目录 XML 也只显示只读文本，不影响生成与预览窗口",
+      "english": "When off, source XML shows a read-only text view; generation and preview are unaffected"
+    },
+    {
+      "key": "ed.settings.open-prompt-config-folder",
+      "chinese": "打开配置目录",
+      "english": "Open Config Folder"
+    },
+    {
+      "key": "ed.settings.open-settings-asset",
+      "chinese": "打开配置文件",
+      "english": "Open Settings Asset"
+    },
+    {
+      "key": "ed.settings.open-source-folder",
+      "chinese": "打开源目录",
+      "english": "Open Source Folder"
+    },
+    {
+      "key": "ed.settings.output-folder",
+      "chinese": "输出目录",
+      "english": "Output folder"
+    },
+    {
+      "key": "ed.settings.output-folder.label",
+      "chinese": "Prefab 输出目录",
+      "english": "Prefab output folder"
+    },
+    {
+      "key": "ed.settings.output-folder.tooltip",
+      "chinese": "生成的 Prefab 目录；留空使用默认值",
+      "english": "Folder for generated prefabs; leave empty for the default"
+    },
+    {
+      "key": "ed.settings.prompt-config-folder.label",
+      "chinese": "提示词配置目录",
+      "english": "Prompt config folder"
+    },
+    {
+      "key": "ed.settings.prompt-config-folder.tooltip",
+      "chinese": "每种语言一份 <语言>.prompt.json；文件存在时整份替换该语言的提示词列表",
+      "english": "One <language>.prompt.json per language; when present it replaces that language's prompt list"
+    },
+    {
+      "key": "ed.settings.prompt-config-help",
+      "chinese": "默认提示词是随包发布的中英双语 JSON（Editor/Prompt/Prompts）。此目录放工程覆盖配置：导出后整份替换该语言的条目，附录仍取默认数据。正文支持占位符 {preferredText} / {outputFolder} / {skeleton:Name}。",
+      "english": "The default prompts are bilingual JSON shipped with the package (Editor/Prompt/Prompts). This folder holds the project override: exporting replaces the whole entry list for that language, while the appendix still comes from the defaults. Bodies support the {preferredText} / {outputFolder} / {skeleton:Name} placeholders."
+    },
+    {
+      "key": "ed.settings.reload-settings",
+      "chinese": "重新加载配置",
+      "english": "Reload Settings"
+    },
+    {
+      "key": "ed.settings.section.batch",
+      "chinese": "批处理",
+      "english": "Batch"
+    },
+    {
+      "key": "ed.settings.section.batch-snapshots",
+      "chinese": "批处理 / 快照",
+      "english": "Batch / Snapshots"
+    },
+    {
+      "key": "ed.settings.section.custom-components",
+      "chinese": "自定义组件",
+      "english": "Custom components"
+    },
+    {
+      "key": "ed.settings.section.folders",
+      "chinese": "目录",
+      "english": "Folders"
+    },
+    {
+      "key": "ed.settings.section.generation",
+      "chinese": "生成",
+      "english": "Generation"
+    },
+    {
+      "key": "ed.settings.section.localization",
+      "chinese": "多语言",
+      "english": "Localization"
+    },
+    {
+      "key": "ed.settings.section.prompts",
+      "chinese": "AI 提示词",
+      "english": "AI Prompts"
+    },
+    {
+      "key": "ed.settings.snapshot-folder.label",
+      "chinese": "快照目录",
+      "english": "Snapshot folder"
+    },
+    {
+      "key": "ed.settings.snapshot-folder.tooltip",
+      "chinese": "PNG 快照输出目录，可写 Assets/ 或相对工程根目录",
+      "english": "PNG snapshot output folder; Assets/ or a path relative to the project root"
+    },
+    {
+      "key": "ed.settings.source-folder",
+      "chinese": "源目录",
+      "english": "Source folder"
+    },
+    {
+      "key": "ed.settings.source-folder.label",
+      "chinese": "源目录（保存即生成）",
+      "english": "Source folder (auto-generate on save)"
+    },
+    {
+      "key": "ed.settings.source-folder.tooltip",
+      "chinese": "XML 源目录；保存其中的 .xml 会自动生成 Prefab",
+      "english": "XML source folder; saving an .xml inside it generates the prefab automatically"
+    },
+    {
+      "key": "ed.settings.system",
+      "chinese": "跟随系统",
+      "english": "System"
+    },
+    {
+      "key": "ed.settings.template-folder.label",
+      "chinese": "工程模板目录",
+      "english": "Project templates folder"
+    },
+    {
+      "key": "ed.settings.template-folder.tooltip",
+      "chinese": "工程模板目录：每个 .xml 提供一个层级树菜单里的组合模板",
+      "english": "Project template folder: each .xml adds a composite template to the hierarchy menu"
+    },
+    {
+      "key": "ed.settings.text-asset-inspector.label",
+      "chinese": "接管 XML 检查器",
+      "english": "Take over the XML inspector"
+    },
+    {
+      "key": "ed.settings.text-asset-inspector.tooltip",
+      "chinese": "接管源目录 XML 的 TextAsset 检查器并显示实时预览；关闭后仅保留只读文本视图",
+      "english": "Take over the TextAsset inspector for source XML and show a live preview; when off, a read-only text view remains"
+    },
+    {
+      "key": "ed.settings.tmp-not-detected",
+      "chinese": "未检测到 TextMeshPro，TMP 默认字体不可配置。",
+      "english": "TextMeshPro not detected; the default TMP font cannot be configured."
+    },
+    {
+      "key": "ed.settings.trial-build-scope",
+      "chinese": "当前是 {0} 体验版：只支持 RectTransform / Image / 文本 / Button 与 XML → 预览 → Prefab 主链路。\n专业版另外提供：三栏可视化微调工作台、纯内存撤销 / 重做、全量交互与布局 / 滚动组件、5 类常用组合模板、模板变量与 Include、多语言词条表、CI 批处理。",
+      "english": "You are on the {0} trial build: only RectTransform / Image / Text / Button and the XML → preview → prefab path are available.\nThe Pro edition adds the three-pane visual editor, in-memory undo/redo, the full interaction/layout/scroll component set, 5 composite templates, template vars and Include, the localization key table and CI batch mode."
+    },
+    {
+      "key": "ed.settings.used-legacy-text-font-leave-empty",
+      "chinese": "Legacy Text 未写 font 时使用；留空用内置字体",
+      "english": "Used when Legacy Text has no font; leave empty for the built-in font"
+    },
+    {
+      "key": "ed.settings.used-textmeshpro-font-leave-empty-tmp",
+      "chinese": "TextMeshPro 未写 font 时使用；留空用 TMP Settings",
+      "english": "Used when TextMeshPro has no font; leave empty for TMP Settings"
+    },
+    {
+      "key": "ed.settings.validate-coverage",
+      "chinese": "校验词条覆盖",
+      "english": "Validate Coverage"
+    },
+    {
+      "key": "ed.generate.browse-xml",
+      "chinese": "浏览 XML…",
+      "english": "Browse XML..."
+    },
+    {
+      "key": "ed.generate.clear",
+      "chinese": "清空",
+      "english": "Clear"
+    },
+    {
+      "key": "ed.generate.file-count",
+      "chinese": "{0} 个文件",
+      "english": "{0} file(s)"
+    },
+    {
+      "key": "ed.generate.generate-all",
+      "chinese": "生成全部",
+      "english": "Generate All"
+    },
+    {
+      "key": "ed.generate.generate-all-count",
+      "chinese": "生成全部（{0}）",
+      "english": "Generate All ({0})"
+    },
+    {
+      "key": "ed.generate.generate-all-prefabs",
+      "chinese": "生成全部 Prefab",
+      "english": "Generate all prefabs"
+    },
+    {
+      "key": "ed.generate.generate-all-valid-xml-files",
+      "chinese": "生成全部合法 XML",
+      "english": "Generate all valid XML files"
+    },
+    {
+      "key": "ed.generate.generate-prefab-all-valid-xml-assets",
+      "chinese": "从 Assets/ 下全部合法 XML 生成 {0} 个 Prefab？",
+      "english": "Generate {0} prefab(s) from all valid XML under Assets/?"
+    },
+    {
+      "key": "ed.generate.generate-prefab-selected-xml",
+      "chinese": "为选中的 XML 生成 Prefab",
+      "english": "Generate the prefab for the selected XML"
+    },
+    {
+      "key": "ed.generate.generate-selected",
+      "chinese": "生成选中项",
+      "english": "Generate Selected"
+    },
+    {
+      "key": "ed.generate.generated-prefab",
+      "chinese": "已生成 {0} 个 Prefab",
+      "english": "Generated {0} prefab(s)"
+    },
+    {
+      "key": "ed.generate.missing-prefab",
+      "chinese": "缺 Prefab",
+      "english": "Missing prefab"
+    },
+    {
+      "key": "ed.generate.only-xml-files-without-generated-prefab",
+      "chinese": "只显示还没生成 Prefab 的 XML",
+      "english": "Only XML files without a generated prefab"
+    },
+    {
+      "key": "ed.generate.open-live-xml-ui-preview-window",
+      "chinese": "打开实时 XML UI 预览窗口",
+      "english": "Open the live XML UI Preview window"
+    },
+    {
+      "key": "ed.generate.ping",
+      "chinese": "定位",
+      "english": "Ping"
+    },
+    {
+      "key": "ed.generate.please-select-xml-file",
+      "chinese": "请选择一个 .xml 文件。",
+      "english": "Please select an .xml file."
+    },
+    {
+      "key": "ed.generate.prefab-not-generated-yet",
+      "chinese": "尚未生成 Prefab。",
+      "english": "Prefab has not been generated yet."
+    },
+    {
+      "key": "ed.generate.prefab-up-to-date",
+      "chinese": "Prefab 已是最新。",
+      "english": "Prefab is up to date."
+    },
+    {
+      "key": "ed.generate.preview-ui",
+      "chinese": "预览 UI",
+      "english": "Preview UI"
+    },
+    {
+      "key": "ed.generate.rescan-assets-xml-files",
+      "chinese": "重新扫描 Assets/ 下的 XML 文件",
+      "english": "Rescan Assets/ for XML files"
+    },
+    {
+      "key": "ed.generate.saving-xml-automatically-regenerates-prefab",
+      "chinese": "保存该 XML 时会自动重新生成 Prefab",
+      "english": "Saving this XML automatically regenerates the prefab"
+    },
+    {
+      "key": "ed.generate.select-asset-project-window",
+      "chinese": "在 Project 窗口选中该资产",
+      "english": "Select this asset in the Project window"
+    },
+    {
+      "key": "ed.generate.select-xml-file-disk",
+      "chinese": "从磁盘选择 XML 文件",
+      "english": "Select an XML file from disk"
+    },
+    {
+      "key": "ed.generate.select-xml-file-see-output-status",
+      "chinese": "选择一个 XML 查看输出与状态。",
+      "english": "Select an XML file to see its output and status."
+    },
+    {
+      "key": "ed.generate.selected-xml-file-gone",
+      "chinese": "选中的 XML 已不存在。",
+      "english": "The selected XML file no longer exists."
+    },
+    {
+      "key": "ed.generate.window-title",
+      "chinese": "XML 转 Prefab",
+      "english": "XML to Prefab"
+    },
+    {
+      "key": "ed.toolbar.auto-sync",
+      "chinese": "自动同步",
+      "english": "Auto Sync"
+    },
+    {
+      "key": "ed.toolbar.build-prefab-current-xml",
+      "chinese": "按当前 XML 生成 Prefab",
+      "english": "Build the prefab from the current XML"
+    },
+    {
+      "key": "ed.toolbar.canvas-scaler",
+      "chinese": "画布缩放",
+      "english": "Canvas Scaler"
+    },
+    {
+      "key": "ed.toolbar.canvas-scaler-tooltip",
+      "chinese": "模拟运行时 CanvasScaler（WorldSpace 画布只能等价换算）",
+      "english": "Simulate CanvasScaler at runtime (WorldSpace canvases are approximated)"
+    },
+    {
+      "key": "ed.toolbar.draw-outline-every-node",
+      "chinese": "显示所有节点的线框",
+      "english": "Draw an outline for every node"
+    },
+    {
+      "key": "ed.toolbar.fit",
+      "chinese": "适配",
+      "english": "Fit"
+    },
+    {
+      "key": "ed.toolbar.match",
+      "chinese": "匹配",
+      "english": "Match"
+    },
+    {
+      "key": "ed.toolbar.off-edits-stay-preview-until-click",
+      "chinese": "关闭后编辑只停留在预览内，需手动点状态栏的「同步」或「放弃」",
+      "english": "When off, edits stay in the preview until you click Sync or Discard in the status bar"
+    },
+    {
+      "key": "ed.toolbar.re-read-xml-rebuild-preview",
+      "chinese": "重新读取 XML 并重建预览",
+      "english": "Re-read the XML and rebuild the preview"
+    },
+    {
+      "key": "ed.toolbar.rebuild-automatically-xml-changes-disk",
+      "chinese": "外部修改 XML 后自动重建",
+      "english": "Rebuild automatically when the XML changes on disk"
+    },
+    {
+      "key": "ed.toolbar.reference",
+      "chinese": "参考",
+      "english": "Reference"
+    },
+    {
+      "key": "ed.toolbar.reload",
+      "chinese": "重载",
+      "english": "Reload"
+    },
+    {
+      "key": "ed.toolbar.reset-zoom-pan",
+      "chinese": "重置缩放与平移",
+      "english": "Reset zoom and pan"
+    },
+    {
+      "key": "ed.toolbar.scroll-wheel-zooms-around-cursor",
+      "chinese": "滚轮以鼠标为中心缩放",
+      "english": "Scroll wheel zooms around the cursor"
+    },
+    {
+      "key": "ed.toolbar.validate-schema",
+      "chinese": "校验 Schema",
+      "english": "Validate Schema"
+    },
+    {
+      "key": "ed.toolbar.validate-schema-tooltip",
+      "chinese": "用插件随附的 UXP.xsd 校验当前 XML",
+      "english": "Validate the current XML against the plugin's UXP.xsd"
+    },
+    {
+      "key": "ed.toolbar.zoom",
+      "chinese": "缩放",
+      "english": "Zoom"
+    },
+    {
+      "key": "ed.hierarchy.cannot-delete-least-one-top-level",
+      "chinese": "无法删除：至少需要保留一个顶层节点",
+      "english": "Cannot delete: at least one top-level node must remain"
+    },
+    {
+      "key": "ed.hierarchy.collapse",
+      "chinese": "收起子级",
+      "english": "Collapse"
+    },
+    {
+      "key": "ed.hierarchy.create",
+      "chinese": "新建 {0}",
+      "english": "Create {0}"
+    },
+    {
+      "key": "ed.hierarchy.create-failed-rollback",
+      "chinese": "新建失败：插入后文档结构校验未通过（已回滚）",
+      "english": "Create failed: the document failed structural validation after insertion (rolled back)"
+    },
+    {
+      "key": "ed.hierarchy.created-prefab-rebuild-automatically",
+      "chinese": "已新建 {0}，Prefab 将自动重建",
+      "english": "Created {0}; the prefab will rebuild automatically"
+    },
+    {
+      "key": "ed.hierarchy.ctrl-deep-copy-node-children",
+      "chinese": "Ctrl+D：深拷贝当前节点及子层级",
+      "english": "Ctrl+D: deep-copy this node and its children"
+    },
+    {
+      "key": "ed.hierarchy.delete",
+      "chinese": "删除 {0}",
+      "english": "Delete {0}"
+    },
+    {
+      "key": "ed.hierarchy.delete-node",
+      "chinese": "删除节点 %b",
+      "english": "Delete Node %b"
+    },
+    {
+      "key": "ed.hierarchy.deleted",
+      "chinese": "已删除 {0}",
+      "english": "Deleted {0}"
+    },
+    {
+      "key": "ed.hierarchy.duplicate",
+      "chinese": "复制 {0}",
+      "english": "Duplicate {0}"
+    },
+    {
+      "key": "ed.hierarchy.duplicate-failed-cannot-insert-node",
+      "chinese": "复制失败：无法插入节点",
+      "english": "Duplicate failed: cannot insert the node"
+    },
+    {
+      "key": "ed.hierarchy.duplicate-failed-rollback",
+      "chinese": "复制失败：插入后文档结构校验未通过（已回滚）",
+      "english": "Duplicate failed: the document failed structural validation after insertion (rolled back)"
+    },
+    {
+      "key": "ed.hierarchy.duplicate-failed-source-node-name-attribute",
+      "chinese": "复制失败：找不到源节点的 name 属性",
+      "english": "Duplicate failed: the source node has no name attribute"
+    },
+    {
+      "key": "ed.hierarchy.duplicate-node",
+      "chinese": "复制节点 %d",
+      "english": "Duplicate Node %d"
+    },
+    {
+      "key": "ed.hierarchy.duplicated",
+      "chinese": "已复制为 {0}",
+      "english": "Duplicated as {0}"
+    },
+    {
+      "key": "ed.hierarchy.expand-all",
+      "chinese": "全部展开",
+      "english": "Expand All"
+    },
+    {
+      "key": "ed.hierarchy.f2-double-click",
+      "chinese": "F2 / 双击",
+      "english": "F2 / double-click"
+    },
+    {
+      "key": "ed.hierarchy.failed-build-composite-template-snippet",
+      "chinese": "组合模板片段生成失败",
+      "english": "Failed to build the composite template snippet"
+    },
+    {
+      "key": "ed.hierarchy.insert-composite",
+      "chinese": "插入组合模板",
+      "english": "Insert Composite"
+    },
+    {
+      "key": "ed.hierarchy.move-down",
+      "chinese": "下移",
+      "english": "Move down"
+    },
+    {
+      "key": "ed.hierarchy.move-down-render-order",
+      "chinese": "下移一级 (渲染顺序)",
+      "english": "Move Down (render order)"
+    },
+    {
+      "key": "ed.hierarchy.move-up",
+      "chinese": "上移",
+      "english": "Move up"
+    },
+    {
+      "key": "ed.hierarchy.move-up-render-order",
+      "chinese": "上移一级 (渲染顺序)",
+      "english": "Move Up (render order)"
+    },
+    {
+      "key": "ed.hierarchy.new-child",
+      "chinese": "新建子节点",
+      "english": "New Child"
+    },
+    {
+      "key": "ed.hierarchy.no-preview-content",
+      "chinese": "暂无预览内容。",
+      "english": "No preview content yet."
+    },
+    {
+      "key": "ed.hierarchy.node-name-cannot-empty",
+      "chinese": "节点名为空",
+      "english": "Node name cannot be empty"
+    },
+    {
+      "key": "ed.hierarchy.node-xml-element-cannot-deleted",
+      "chinese": "该节点没有源 XML 元素，无法删除",
+      "english": "This node has no XML element and cannot be deleted"
+    },
+    {
+      "key": "ed.hierarchy.node-xml-element-cannot-duplicated",
+      "chinese": "该节点没有源 XML 元素，无法复制",
+      "english": "This node has no XML element and cannot be duplicated"
+    },
+    {
+      "key": "ed.hierarchy.node-xml-element-cannot-renamed",
+      "chinese": "该节点没有对应的 XML 元素，无法重命名",
+      "english": "This node has no XML element and cannot be renamed"
+    },
+    {
+      "key": "ed.hierarchy.only-siblings-reordered-dragging",
+      "chinese": "仅支持同级节点间拖拽调整渲染顺序",
+      "english": "Only siblings can be reordered by dragging"
+    },
+    {
+      "key": "ed.hierarchy.parent-self-closing-snippet-cannot-parsed",
+      "chinese": "父节点是自闭合标签或片段无法解析，无法插入子节点",
+      "english": "The parent is self-closing or the snippet cannot be parsed; cannot insert a child"
+    },
+    {
+      "key": "ed.hierarchy.parent-xml-element-synthetic-multi-root",
+      "chinese": "父节点没有源 XML 元素（多顶层合成容器），请选中一个真实节点",
+      "english": "The parent has no XML element (synthetic multi-root container); select a real node"
+    },
+    {
+      "key": "ed.hierarchy.rename-failed-xml-updated",
+      "chinese": "重命名失败：XML 未更新",
+      "english": "Rename failed: the XML was not updated"
+    },
+    {
+      "key": "ed.hierarchy.rename-menu",
+      "chinese": "重命名 %r",
+      "english": "Rename %r"
+    },
+    {
+      "key": "ed.hierarchy.rename-status",
+      "chinese": "重命名 → {0}",
+      "english": "Rename → {0}"
+    },
+    {
+      "key": "ed.hierarchy.renamed",
+      "chinese": "已重命名为 {0}",
+      "english": "Renamed to {0}"
+    },
+    {
+      "key": "ed.hierarchy.reorder",
+      "chinese": "调整 {0} 渲染顺序",
+      "english": "Reorder {0}"
+    },
+    {
+      "key": "ed.hierarchy.root-node-cannot-deleted",
+      "chinese": "根节点不可删除",
+      "english": "The root node cannot be deleted"
+    },
+    {
+      "key": "ed.hierarchy.sibling-named-already-exists",
+      "chinese": "同级已有同名节点 '{0}'",
+      "english": "A sibling named '{0}' already exists"
+    },
+    {
+      "key": "ed.hierarchy.title",
+      "chinese": "节点层级",
+      "english": "Hierarchy"
+    },
+    {
+      "key": "ed.hierarchy.unknown-composite-template",
+      "chinese": "未知的组合模板",
+      "english": "Unknown composite template"
+    },
+    {
+      "key": "ed.hierarchy.warnings",
+      "chinese": "警告 ({0})",
+      "english": "Warnings ({0})"
+    },
+    {
+      "key": "ed.canvas.layout-driven-cannot-drag",
+      "chinese": "该节点受布局控制，无法拖拽位置",
+      "english": "This node is layout-driven and cannot be dragged"
+    },
+    {
+      "key": "ed.canvas.move",
+      "chinese": "移动 {0}",
+      "english": "Move {0}"
+    },
+    {
+      "key": "ed.canvas.nudge",
+      "chinese": "微调 {0} 位置",
+      "english": "Nudge {0}"
+    },
+    {
+      "key": "ed.canvas.position-updated-pending-sync",
+      "chinese": "位置已更新（待同步）",
+      "english": "Position updated (pending sync)"
+    },
+    {
+      "key": "ed.canvas.position-written-back",
+      "chinese": "位置已回写",
+      "english": "Position written back"
+    },
+    {
+      "key": "ed.canvas.resize",
+      "chinese": "调整 {0} 尺寸",
+      "english": "Resize {0}"
+    },
+    {
+      "key": "ed.canvas.select-xml-file-preview-here",
+      "chinese": "选择 XML 后在此预览。",
+      "english": "Select an XML file to preview it here."
+    },
+    {
+      "key": "ed.canvas.size-updated-pending-sync",
+      "chinese": "尺寸已更新（待同步）",
+      "english": "Size updated (pending sync)"
+    },
+    {
+      "key": "ed.canvas.size-written-back",
+      "chinese": "尺寸已回写",
+      "english": "Size written back"
+    },
+    {
+      "key": "ed.inspector.anchored-position",
+      "chinese": "相对锚点的位置；支持 300+40 这样的表达式",
+      "english": "Position relative to the anchors; expressions such as 300+40 are supported"
+    },
+    {
+      "key": "ed.inspector.anchor-presets",
+      "chinese": "锚点预设",
+      "english": "Anchor Presets"
+    },
+    {
+      "key": "ed.inspector.anchor-presets-switching-recalculates-position-size",
+      "chinese": "锚点预设：切换时自动换算位置与尺寸，视觉零跳变",
+      "english": "Anchor presets: switching recalculates position and size with no visual jump"
+    },
+    {
+      "key": "ed.inspector.bottom-padding",
+      "chinese": "下边距 padding.bottom",
+      "english": "Bottom padding (padding.bottom)"
+    },
+    {
+      "key": "ed.inspector.default-active-state-turning-off-writes",
+      "chinese": "默认激活状态；关闭时写入 active=\"false\"",
+      "english": "Default active state; turning it off writes active=\"false\""
+    },
+    {
+      "key": "ed.inspector.hide-flags",
+      "chinese": "隐藏标记",
+      "english": "Hide Flags"
+    },
+    {
+      "key": "ed.inspector.hide-flags-stored-generated-prefab-preview",
+      "chinese": "隐藏标记；写入生成的 Prefab，预览对象始终是 HideAndDontSave",
+      "english": "Hide flags; stored in the generated prefab. Preview objects always use HideAndDontSave"
+    },
+    {
+      "key": "ed.inspector.left-padding",
+      "chinese": "左边距 padding.left",
+      "english": "Left padding (padding.left)"
+    },
+    {
+      "key": "ed.inspector.name",
+      "chinese": "名称",
+      "english": "Name"
+    },
+    {
+      "key": "ed.inspector.nested-prefab-readonly-hint",
+      "chinese": "嵌套 Prefab 实例：结构、组件与子节点请在源 Prefab 中修改；这里只回写 name / active / layer / id。",
+      "english": "Nested prefab instance: edit structure, components and children in the source prefab; only name / active / layer / id are written back here."
+    },
+    {
+      "key": "ed.inspector.no-editable-properties",
+      "chinese": "（无可编辑的 XML 属性）",
+      "english": "(no editable properties in XML)"
+    },
+    {
+      "key": "ed.inspector.node-auto-synthesized-container-multiple-top",
+      "chinese": "该节点是多份顶层 <Node> 自动合成的容器，没有对应的源 XML 元素。",
+      "english": "This node is an auto-synthesized container for multiple top-level <Node> elements and has no source XML element."
+    },
+    {
+      "key": "ed.inspector.node-comes-include-lives-another-file",
+      "chinese": "该节点由 <Include> 引入，原文在另一个文件里；当前检查器只读，请编辑被引用的源文件。",
+      "english": "This node comes from <Include> and lives in another file; the inspector is read-only here. Edit the referenced file."
+    },
+    {
+      "key": "ed.inspector.non-whitelisted-components",
+      "chinese": "这些组件不在推荐白名单内，XML 编译器不会生成它们。需要在 XML 里持久化时，请先在 UXPComponentRegistry 中注册。",
+      "english": "These components are not in the recommended whitelist and will not be generated by the XML compiler. Add them to UXPComponentRegistry to persist them."
+    },
+    {
+      "key": "ed.inspector.other-components-read-only",
+      "chinese": "其它组件（只读）",
+      "english": "Other Components (read-only)"
+    },
+    {
+      "key": "ed.inspector.ping-source-xml-project-window",
+      "chinese": "在 Project 窗口定位源 XML",
+      "english": "Ping the source XML in the Project window"
+    },
+    {
+      "key": "ed.inspector.pivot",
+      "chinese": "轴心",
+      "english": "Pivot"
+    },
+    {
+      "key": "ed.inspector.read-only-preview-changes-written-back",
+      "chinese": "只读预览 — 改动不会回写到 XML",
+      "english": "Read-only preview — changes are not written back to XML."
+    },
+    {
+      "key": "ed.inspector.reference-anchor-other-nodes-target-node",
+      "chinese": "引用锚点：其它节点可用 @ref:#id 精确指向本节点",
+      "english": "Reference anchor: other nodes can target this node with @ref:#id"
+    },
+    {
+      "key": "ed.inspector.render-layer-written-attribute",
+      "chinese": "渲染层；写入 layer 属性",
+      "english": "Render layer; written as the layer attribute"
+    },
+    {
+      "key": "ed.inspector.right-padding",
+      "chinese": "右边距 padding.right",
+      "english": "Right padding (padding.right)"
+    },
+    {
+      "key": "ed.inspector.select-node-hierarchy-canvas",
+      "chinese": "在层级树或画布中选中一个节点",
+      "english": "Select a node in the hierarchy or canvas."
+    },
+    {
+      "key": "ed.inspector.select-node-parent",
+      "chinese": "选中当前节点的父节点",
+      "english": "Select this node's parent"
+    },
+    {
+      "key": "ed.inspector.size-delta",
+      "chinese": "相对锚点的尺寸变化；支持表达式",
+      "english": "Size delta relative to the anchors; expressions are supported"
+    },
+    {
+      "key": "ed.inspector.tag",
+      "chinese": "标签",
+      "english": "Tag"
+    },
+    {
+      "key": "ed.inspector.top-padding",
+      "chinese": "上边距 padding.top",
+      "english": "Top padding (padding.top)"
+    },
+    {
+      "key": "ed.field.alignment",
+      "chinese": "对齐",
+      "english": "Alignment"
+    },
+    {
+      "key": "ed.field.alpha",
+      "chinese": "透明度",
+      "english": "Alpha"
+    },
+    {
+      "key": "ed.field.aspectMode",
+      "chinese": "比例模式",
+      "english": "Aspect mode"
+    },
+    {
+      "key": "ed.field.aspectRatio",
+      "chinese": "宽高比",
+      "english": "Aspect ratio"
+    },
+    {
+      "key": "ed.field.blocksRaycasts",
+      "chinese": "拦截射线",
+      "english": "Blocks raycasts"
+    },
+    {
+      "key": "ed.field.cellSize",
+      "chinese": "格子尺寸",
+      "english": "Cell size"
+    },
+    {
+      "key": "ed.field.childAlignment",
+      "chinese": "子对齐",
+      "english": "Child alignment"
+    },
+    {
+      "key": "ed.field.childControlHeight",
+      "chinese": "控制子高",
+      "english": "Control child height"
+    },
+    {
+      "key": "ed.field.childControlWidth",
+      "chinese": "控制子宽",
+      "english": "Control child width"
+    },
+    {
+      "key": "ed.field.childForceExpandHeight",
+      "chinese": "拉伸子高",
+      "english": "Force expand height"
+    },
+    {
+      "key": "ed.field.childForceExpandWidth",
+      "chinese": "拉伸子宽",
+      "english": "Force expand width"
+    },
+    {
+      "key": "ed.field.color",
+      "chinese": "颜色",
+      "english": "Color"
+    },
+    {
+      "key": "ed.field.constraint",
+      "chinese": "约束",
+      "english": "Constraint"
+    },
+    {
+      "key": "ed.field.constraintCount",
+      "chinese": "约束数量",
+      "english": "Constraint count"
+    },
+    {
+      "key": "ed.field.content",
+      "chinese": "内容容器",
+      "english": "Content"
+    },
+    {
+      "key": "ed.field.decelerationRate",
+      "chinese": "减速率",
+      "english": "Deceleration rate"
+    },
+    {
+      "key": "ed.field.direction",
+      "chinese": "方向",
+      "english": "Direction"
+    },
+    {
+      "key": "ed.field.effectColor",
+      "chinese": "效果颜色",
+      "english": "Effect color"
+    },
+    {
+      "key": "ed.field.effectDistance",
+      "chinese": "效果偏移",
+      "english": "Effect distance"
+    },
+    {
+      "key": "ed.field.elasticity",
+      "chinese": "回弹系数",
+      "english": "Elasticity"
+    },
+    {
+      "key": "ed.field.fillAmount",
+      "chinese": "填充量",
+      "english": "Fill amount"
+    },
+    {
+      "key": "ed.field.fillMethod",
+      "chinese": "填充方式",
+      "english": "Fill method"
+    },
+    {
+      "key": "ed.field.fillRect",
+      "chinese": "填充块",
+      "english": "Fill rect"
+    },
+    {
+      "key": "ed.field.flexibleHeight",
+      "chinese": "弹性高",
+      "english": "Flexible height"
+    },
+    {
+      "key": "ed.field.flexibleWidth",
+      "chinese": "弹性宽",
+      "english": "Flexible width"
+    },
+    {
+      "key": "ed.field.fontSize",
+      "chinese": "字号",
+      "english": "Font size"
+    },
+    {
+      "key": "ed.field.fontStyle",
+      "chinese": "字体样式",
+      "english": "Font style"
+    },
+    {
+      "key": "ed.field.graphic",
+      "chinese": "图形",
+      "english": "Graphic"
+    },
+    {
+      "key": "ed.field.group",
+      "chinese": "所属组",
+      "english": "Toggle group"
+    },
+    {
+      "key": "ed.field.handleRect",
+      "chinese": "滑块",
+      "english": "Handle rect"
+    },
+    {
+      "key": "ed.field.horizontal",
+      "chinese": "水平滚动",
+      "english": "Horizontal"
+    },
+    {
+      "key": "ed.field.horizontalFit",
+      "chinese": "水平适应",
+      "english": "Horizontal fit"
+    },
+    {
+      "key": "ed.field.ignoreLayout",
+      "chinese": "忽略布局",
+      "english": "Ignore layout"
+    },
+    {
+      "key": "ed.field.ignoreParentGroups",
+      "chinese": "忽略父级组",
+      "english": "Ignore parent groups"
+    },
+    {
+      "key": "ed.field.inertia",
+      "chinese": "惯性",
+      "english": "Inertia"
+    },
+    {
+      "key": "ed.field.interactable",
+      "chinese": "可交互",
+      "english": "Interactable"
+    },
+    {
+      "key": "ed.field.isOn",
+      "chinese": "已选中",
+      "english": "Is on"
+    },
+    {
+      "key": "ed.field.maxValue",
+      "chinese": "最大值",
+      "english": "Max value"
+    },
+    {
+      "key": "ed.field.minHeight",
+      "chinese": "最小高",
+      "english": "Min height"
+    },
+    {
+      "key": "ed.field.minValue",
+      "chinese": "最小值",
+      "english": "Min value"
+    },
+    {
+      "key": "ed.field.minWidth",
+      "chinese": "最小宽",
+      "english": "Min width"
+    },
+    {
+      "key": "ed.field.movementType",
+      "chinese": "移动类型",
+      "english": "Movement type"
+    },
+    {
+      "key": "ed.field.numberOfSteps",
+      "chinese": "步数",
+      "english": "Number of steps"
+    },
+    {
+      "key": "ed.field.padding",
+      "chinese": "内边距",
+      "english": "Padding"
+    },
+    {
+      "key": "ed.field.preferredHeight",
+      "chinese": "首选高",
+      "english": "Preferred height"
+    },
+    {
+      "key": "ed.field.preferredWidth",
+      "chinese": "首选宽",
+      "english": "Preferred width"
+    },
+    {
+      "key": "ed.field.preserveAspect",
+      "chinese": "保持比例",
+      "english": "Preserve aspect"
+    },
+    {
+      "key": "ed.field.raycastTarget",
+      "chinese": "接受射线",
+      "english": "Raycast target"
+    },
+    {
+      "key": "ed.field.scrollSensitivity",
+      "chinese": "滚轮灵敏度",
+      "english": "Scroll sensitivity"
+    },
+    {
+      "key": "ed.field.showMaskGraphic",
+      "chinese": "显示遮罩图形",
+      "english": "Show mask graphic"
+    },
+    {
+      "key": "ed.field.size",
+      "chinese": "尺寸",
+      "english": "Size"
+    },
+    {
+      "key": "ed.field.spacing",
+      "chinese": "间距",
+      "english": "Spacing"
+    },
+    {
+      "key": "ed.field.sprite",
+      "chinese": "图片 (Sprite)",
+      "english": "Sprite"
+    },
+    {
+      "key": "ed.field.targetGraphic",
+      "chinese": "目标图形",
+      "english": "Target graphic"
+    },
+    {
+      "key": "ed.field.text",
+      "chinese": "文本",
+      "english": "Text content"
+    },
+    {
+      "key": "ed.field.texture",
+      "chinese": "纹理 (Texture)",
+      "english": "Texture"
+    },
+    {
+      "key": "ed.field.transition",
+      "chinese": "过渡方式",
+      "english": "Transition"
+    },
+    {
+      "key": "ed.field.type",
+      "chinese": "类型",
+      "english": "Type"
+    },
+    {
+      "key": "ed.field.useGraphicAlpha",
+      "chinese": "使用图形透明",
+      "english": "Use graphic alpha"
+    },
+    {
+      "key": "ed.field.uvRect",
+      "chinese": "UV 区域",
+      "english": "UV rect"
+    },
+    {
+      "key": "ed.field.value",
+      "chinese": "当前值",
+      "english": "Value"
+    },
+    {
+      "key": "ed.field.vertical",
+      "chinese": "垂直滚动",
+      "english": "Vertical"
+    },
+    {
+      "key": "ed.field.verticalFit",
+      "chinese": "垂直适应",
+      "english": "Vertical fit"
+    },
+    {
+      "key": "ed.field.viewport",
+      "chinese": "视口",
+      "english": "Viewport"
+    },
+    {
+      "key": "ed.field.wholeNumbers",
+      "chinese": "整数步进",
+      "english": "Whole numbers"
+    },
+    {
+      "key": "ed.sync.contentsizefitter-locks-resize",
+      "chinese": "ContentSizeFitter 控制尺寸，画布缩放已锁定",
+      "english": "ContentSizeFitter controls size — canvas resizing is locked"
+    },
+    {
+      "key": "ed.sync.discard-unsynced-edits",
+      "chinese": "放弃未同步编辑",
+      "english": "Discard Unsynced Edits"
+    },
+    {
+      "key": "ed.sync.discards-preview-edits-written-xml-continue",
+      "chinese": "将丢弃尚未写入 XML 的预览内修改，继续？\n（已写入的修改仍可用撤销找回）",
+      "english": "This discards preview edits that were not written to the XML. Continue?\n(Written changes can still be recovered with Undo)"
+    },
+    {
+      "key": "ed.sync.external-change-detected-click-reload-discarding",
+      "chinese": "检测到外部修改，先「重载」再放弃本地编辑",
+      "english": "External change detected; click Reload before discarding local edits"
+    },
+    {
+      "key": "ed.sync.generation-failed-see-console",
+      "chinese": "生成失败，详见 Console",
+      "english": "Generation failed; see the Console"
+    },
+    {
+      "key": "ed.sync.no-node-selected",
+      "chinese": "未选中节点",
+      "english": "No node selected"
+    },
+    {
+      "key": "ed.sync.no-unsynced-edits",
+      "chinese": "没有可放弃的未同步编辑",
+      "english": "There are no unsynced edits to discard"
+    },
+    {
+      "key": "ed.sync.parent-layoutgroup-controls-child-position-size",
+      "chinese": "父级布局组接管子节点的位置与尺寸，画布拖拽已锁定",
+      "english": "Parent LayoutGroup controls child position and size — canvas dragging is locked"
+    },
+    {
+      "key": "ed.sync.prefab-generated",
+      "chinese": "Prefab 已生成",
+      "english": "Prefab generated"
+    },
+    {
+      "key": "ed.sync.sync-failed-xml-written-see-status",
+      "chinese": "同步失败：XML 未能写入，详见状态栏 / Console",
+      "english": "Sync failed: the XML could not be written; see the status bar / Console"
+    },
+    {
+      "key": "ed.sync.unsynced-edits-discarded",
+      "chinese": "已放弃未同步编辑",
+      "english": "Unsynced edits discarded"
+    },
+    {
+      "key": "ed.sync.xml-synced-prefab-generation-failed-see",
+      "chinese": "XML 已同步；Prefab 生成失败，详见 Console",
+      "english": "XML synced; prefab generation failed, see the Console"
+    },
+    {
+      "key": "ed.sync.xsd-failed-errors",
+      "chinese": "XSD 失败（{0} 个错误）",
+      "english": "XSD failed ({0} errors)"
+    },
+    {
+      "key": "ed.sync.xsd-ok-warning",
+      "chinese": "XSD OK（{0} 条告警）",
+      "english": "XSD OK ({0} warning(s))"
+    },
+    {
+      "key": "ed.sync.xsd-validation-failed-see-console",
+      "chinese": "XSD 校验失败，详见 Console",
+      "english": "XSD validation failed; see the Console"
+    },
+    {
+      "key": "ed.sync.xsd-validation-passed",
+      "chinese": "XSD 校验通过",
+      "english": "XSD validation passed"
+    },
+    {
+      "key": "ed.writeback.changes",
+      "chinese": "{0}：内容无变化",
+      "english": "{0}: no changes"
+    },
+    {
+      "key": "ed.writeback.external-change-detected-reverting-overwrite-aborted",
+      "chinese": "检测到外部修改，回退会覆盖外部内容，已中止。先 Reload 再操作。",
+      "english": "External change detected; reverting would overwrite it. Aborted. Reload first."
+    },
+    {
+      "key": "ed.writeback.external-change-detected-undo-redo-overwrite",
+      "chinese": "检测到外部修改，撤销 / 重做会覆盖外部内容，已中止。先 Reload 再操作。",
+      "english": "External change detected; undo/redo would overwrite it. Aborted. Reload first."
+    },
+    {
+      "key": "ed.writeback.external-change-detected-unsaved-local-edits",
+      "chinese": "检测到外部修改：本地未落盘的编辑未回写。Reload 载入外部版本，Undo 可回退已保存的修改。",
+      "english": "External change detected: unsaved local edits were not written. Reload to load the external version; Undo can revert saved changes."
+    },
+    {
+      "key": "ed.writeback.external-change-takes-priority-automatic-write",
+      "chinese": "外部修改优先，已跳过自动回写",
+      "english": "External change takes priority; automatic write-back skipped"
+    },
+    {
+      "key": "ed.writeback.failed",
+      "chinese": "{0}失败：{1}",
+      "english": "{0} failed: {1}"
+    },
+    {
+      "key": "ed.writeback.no-original-content",
+      "chinese": "没有可回退的原始内容（历史上已不存在）",
+      "english": "No original content to revert to (no longer in history)"
+    },
+    {
+      "key": "ed.writeback.node-comes-include-edit-source-file",
+      "chinese": "该节点由 <Include> 引入，请编辑源文件",
+      "english": "This node comes from <Include>; edit the source file"
+    },
+    {
+      "key": "ed.writeback.node-has-no-xml-element",
+      "chinese": "该节点没有对应的 XML 元素",
+      "english": "This node has no matching XML element"
+    },
+    {
+      "key": "ed.writeback.node-self-closing-tag-cannot-insert",
+      "chinese": "<Node> 是自闭合标签，无法插入 <RectTransform>",
+      "english": "<Node> is a self-closing tag; cannot insert <RectTransform>"
+    },
+    {
+      "key": "ed.writeback.nothing-redo",
+      "chinese": "没有可重做的修改",
+      "english": "Nothing to redo"
+    },
+    {
+      "key": "ed.writeback.nothing-undo",
+      "chinese": "没有可撤销的修改",
+      "english": "Nothing to undo"
+    },
+    {
+      "key": "ed.writeback.redone",
+      "chinese": "已重做",
+      "english": "Redone"
+    },
+    {
+      "key": "ed.writeback.restore-content-file-opened-still-undo",
+      "chinese": "恢复到打开该文件时的内容？\n（回退后仍可用撤销找回当前版本）",
+      "english": "Restore the content from when the file was opened?\n(You can still undo to get the current version back)"
+    },
+    {
+      "key": "ed.writeback.revert",
+      "chinese": "回退",
+      "english": "Revert"
+    },
+    {
+      "key": "ed.writeback.revert-xml",
+      "chinese": "回退 XML",
+      "english": "Revert XML"
+    },
+    {
+      "key": "ed.writeback.reverted-content-file-opened",
+      "chinese": "已回退到打开时的内容",
+      "english": "Reverted to the content from when the file was opened"
+    },
+    {
+      "key": "ed.writeback.structure-updated-prefab-rebuild-automatically",
+      "chinese": "结构已更新，Prefab 将自动重建",
+      "english": "Structure updated; the prefab will rebuild automatically"
+    },
+    {
+      "key": "ed.writeback.undone",
+      "chinese": "已撤销",
+      "english": "Undone"
+    },
+    {
+      "key": "ed.writeback.write-back-error",
+      "chinese": "回写异常：",
+      "english": "Write-back error: "
+    },
+    {
+      "key": "ed.writeback.xml-read-only-nothing-written",
+      "chinese": "当前 XML 只读，未回写",
+      "english": "The XML is read-only; nothing was written"
+    },
+    {
+      "key": "ed.writeback.xml-updated-prefab-rebuild-automatically",
+      "chinese": "XML 已更新，Prefab 将自动重建",
+      "english": "XML updated; the prefab will rebuild automatically"
+    },
+    {
+      "key": "ed.window.ctrl-shift-redo",
+      "chinese": "Ctrl+Shift+Z / Ctrl+Y：重做",
+      "english": "Ctrl+Shift+Z / Ctrl+Y: redo"
+    },
+    {
+      "key": "ed.window.ctrl-undo-last-write-back",
+      "chinese": "Ctrl+Z：撤销上一次回写",
+      "english": "Ctrl+Z: undo the last write-back"
+    },
+    {
+      "key": "ed.window.discard-unwritten-edits",
+      "chinese": "丢弃尚未写盘的预览内修改",
+      "english": "Discard preview edits that were not written"
+    },
+    {
+      "key": "ed.window.drag-resize-double-click-reset",
+      "chinese": "拖动调整栏宽（{0}~{1}），双击恢复默认",
+      "english": "Drag to resize ({0}~{1}); double-click to reset"
+    },
+    {
+      "key": "ed.window.layout-driven-cannot-move",
+      "chinese": "该节点受布局控制，无法移动",
+      "english": "This node is layout-driven and cannot be moved"
+    },
+    {
+      "key": "ed.window.read-only",
+      "chinese": "只读",
+      "english": "Read-only"
+    },
+    {
+      "key": "ed.window.redo",
+      "chinese": "重做 {0}",
+      "english": "Redo {0}"
+    },
+    {
+      "key": "ed.window.restore-content-file-opened-still-undoable",
+      "chinese": "恢复到打开该文件时的内容（仍可撤销）",
+      "english": "Restore the content from when the file was opened (still undoable)"
+    },
+    {
+      "key": "ed.window.revert-original",
+      "chinese": "回退原文",
+      "english": "Revert to Original"
+    },
+    {
+      "key": "ed.window.sync",
+      "chinese": "同步",
+      "english": "Sync"
+    },
+    {
+      "key": "ed.window.synced",
+      "chinese": "已同步",
+      "english": "Synced"
+    },
+    {
+      "key": "ed.window.undo",
+      "chinese": "撤销 {0}",
+      "english": "Undo {0}"
+    },
+    {
+      "key": "ed.window.unsynced",
+      "chinese": "● 未同步 {0} 项",
+      "english": "● {0} unsynced"
+    },
+    {
+      "key": "ed.window.write-xml-now-build-prefab",
+      "chinese": "立即写入 XML 并生成 Prefab",
+      "english": "Write the XML now and build the prefab"
+    },
+    {
+      "key": "ed.window.xml-ui-preview-edit",
+      "chinese": "XML UI 预览与编辑",
+      "english": "XML UI Preview & Edit"
+    },
+    {
+      "key": "ed.preview.auto-reload",
+      "chinese": "自动重载",
+      "english": "Auto reload"
+    },
+    {
+      "key": "ed.preview.build-save-prefab",
+      "chinese": "按当前 XML 生成并保存 Prefab",
+      "english": "Build and save the prefab"
+    },
+    {
+      "key": "ed.preview.copy-xml-path",
+      "chinese": "复制 XML 路径",
+      "english": "Copy XML Path"
+    },
+    {
+      "key": "ed.preview.draw-recttransform-outlines-show-hovered-node",
+      "chinese": "绘制 RectTransform 线框并显示悬停节点信息",
+      "english": "Draw RectTransform outlines and show hovered node info"
+    },
+    {
+      "key": "ed.preview.follow",
+      "chinese": "跟随",
+      "english": "Follow"
+    },
+    {
+      "key": "ed.preview.follow-project-window-selection",
+      "chinese": "跟随 Project 窗口的选中项",
+      "english": "Follow the Project window selection"
+    },
+    {
+      "key": "ed.preview.generate",
+      "chinese": "生成",
+      "english": "Generate"
+    },
+    {
+      "key": "ed.preview.invalid-xml",
+      "chinese": "XML 无效",
+      "english": "Invalid XML"
+    },
+    {
+      "key": "ed.preview.manual-reload",
+      "chinese": "手动重载",
+      "english": "Manual reload"
+    },
+    {
+      "key": "ed.preview.menu-preview",
+      "chinese": "预览",
+      "english": "Preview"
+    },
+    {
+      "key": "ed.preview.more-warning-console-build",
+      "chinese": "… 另有 {0} 条告警见 Console（生成后）。",
+      "english": "… {0} more warning(s) in the Console (after build)."
+    },
+    {
+      "key": "ed.preview.no-xml-assets",
+      "chinese": "Assets/ 下没有找到 .xml；请在 {0}/ 下新建一个。",
+      "english": "No .xml assets found under Assets/. Create one under {0}/."
+    },
+    {
+      "key": "ed.preview.nodes",
+      "chinese": "{0} 个节点",
+      "english": "{0} nodes"
+    },
+    {
+      "key": "ed.preview.not-generated",
+      "chinese": "未生成",
+      "english": "Not generated"
+    },
+    {
+      "key": "ed.preview.open-generated-prefab",
+      "chinese": "打开生成的 Prefab",
+      "english": "Open the generated prefab"
+    },
+    {
+      "key": "ed.preview.out-of-date",
+      "chinese": "已过期",
+      "english": "Out of date"
+    },
+    {
+      "key": "ed.preview.rebuild-preview-xml-saved",
+      "chinese": "XML 保存后自动重建预览",
+      "english": "Rebuild the preview when the XML is saved"
+    },
+    {
+      "key": "ed.preview.rescan-xml-assets-rebuild-preview",
+      "chinese": "重新扫描 XML 并重建预览",
+      "english": "Rescan XML assets and rebuild the preview"
+    },
+    {
+      "key": "ed.preview.select-xml-file-preview",
+      "chinese": "在 {0}/ 下选择一个 XML 文件即可预览。",
+      "english": "Select an XML file under {0}/ to preview it."
+    },
+    {
+      "key": "ed.preview.select-xml-project-window",
+      "chinese": "在 Project 窗口选中该 XML",
+      "english": "Select the XML in the Project window"
+    },
+    {
+      "key": "ed.preview.show-xml-source-below-preview",
+      "chinese": "在预览下方显示 XML 源码",
+      "english": "Show the XML source below the preview"
+    },
+    {
+      "key": "ed.preview.source",
+      "chinese": "源码",
+      "english": "Source"
+    },
+    {
+      "key": "ed.preview.up-to-date",
+      "chinese": "已是最新",
+      "english": "Up to date"
+    },
+    {
+      "key": "ed.preview.validate-xsd-tooltip",
+      "chinese": "用插件随附的 XSD 校验选中的 XML",
+      "english": "Validate the selected XML against the plugin's UXP.xsd"
+    },
+    {
+      "key": "ed.preview.warnings",
+      "chinese": "告警（{0}）",
+      "english": "Warnings ({0})"
+    },
+    {
+      "key": "ed.preview.xml-matches-current-search-filter",
+      "chinese": "没有 XML 匹配当前的搜索 / 过滤条件。",
+      "english": "No XML matches the current search / filter."
+    },
+    {
+      "key": "ed.preview.xml-ui-preview-read-only",
+      "chinese": "XML UI 预览（只读）",
+      "english": "XML UI Preview (Read-only)"
+    },
+    {
+      "key": "ed.textasset.build-save-prefab-xml",
+      "chinese": "从该 XML 生成并保存 Prefab",
+      "english": "Build and save the prefab from this XML"
+    },
+    {
+      "key": "ed.textasset.open-dockable-preview-window",
+      "chinese": "打开可停靠的预览窗口",
+      "english": "Open the dockable preview window"
+    },
+    {
+      "key": "ed.textasset.open-dockable-xml-ui-preview-window",
+      "chinese": "打开可停靠的 XML UI 预览窗口",
+      "english": "Open the dockable XML UI Preview window"
+    },
+    {
+      "key": "ed.textasset.preview-being-prepared",
+      "chinese": "预览准备中…",
+      "english": "Preview is being prepared..."
+    },
+    {
+      "key": "ed.textasset.preview-window",
+      "chinese": "预览窗口",
+      "english": "Preview Window"
+    },
+    {
+      "key": "ed.textasset.rebuild-preview-immediately",
+      "chinese": "立即重建预览",
+      "english": "Rebuild the preview immediately"
+    },
+    {
+      "key": "ed.textasset.select-single-xml-file-preview-ui",
+      "chinese": "选择一个 .xml 文件以预览其 UI。",
+      "english": "Select a single .xml file to preview its UI."
+    },
+    {
+      "key": "ed.textasset.validate-xsd-tooltip",
+      "chinese": "用插件随附的 XSD 校验该 XML",
+      "english": "Validate this XML against the plugin's UXP.xsd"
+    },
+    {
+      "key": "ed.textasset.window",
+      "chinese": "窗口",
+      "english": "Window"
+    },
+    {
+      "key": "ed.batch.no-xml-in-source-folder",
+      "chinese": "源目录里没有可生成的 XML。",
+      "english": "There are no XML files to generate in the source folder."
+    },
+    {
+      "key": "ed.batch.total-built-failed-snapshots-report",
+      "chinese": "共 {0} 个：生成 {1} · 失败 {2}\n快照 {3} 张\n报告：{4}",
+      "english": "Total {0}: built {1} · failed {2}\nSnapshots {3}\nReport: {4}"
+    },
+    {
+      "key": "ed.localization.export-failed",
+      "chinese": "导出失败：{0}",
+      "english": "Export failed: {0}"
+    },
+    {
+      "key": "ed.localization.export-localization-keys",
+      "chinese": "导出多语言词条",
+      "english": "Export Localization Keys"
+    },
+    {
+      "key": "ed.localization.exported-keys",
+      "chinese": "已导出 {0} 个词条：\n{1}",
+      "english": "Exported {0} key(s) to:\n{1}"
+    },
+    {
+      "key": "ed.localization.language-table-covers-every-textkey",
+      "chinese": "语言表覆盖了全部 textKey。",
+      "english": "The language table covers every textKey."
+    },
+    {
+      "key": "ed.localization.missing-key-see-console",
+      "chinese": "缺少 {0} 个词条（详见 Console）：\n{1}",
+      "english": "Missing {0} key(s) (see the Console):\n{1}"
+    },
+    {
+      "key": "ed.localization.please-save-inside-project-assets-folder",
+      "chinese": "请保存到工程的 Assets/ 目录内。",
+      "english": "Please save inside the project's Assets/ folder."
+    },
+    {
+      "key": "ed.prompt.ai-prompt-library",
+      "chinese": "AI 提示词库",
+      "english": "AI Prompt Library"
+    },
+    {
+      "key": "ed.prompt.append-components-available-project-authoring-rules",
+      "chinese": "在提示词末尾追加本工程当前可用的组件清单与写法规则",
+      "english": "Append the components available in this project and the authoring rules"
+    },
+    {
+      "key": "ed.prompt.append-recommended-component-whitelist",
+      "chinese": "自动附带推荐组件白名单说明",
+      "english": "Append the recommended component whitelist"
+    },
+    {
+      "key": "ed.prompt.characters",
+      "chinese": "共 {0} 字符",
+      "english": "{0} characters"
+    },
+    {
+      "key": "ed.prompt.configure",
+      "chinese": "配置",
+      "english": "Config"
+    },
+    {
+      "key": "ed.prompt.configure-tooltip",
+      "chinese": "打开 Project Settings 的提示词配置：界面语言、配置目录与导出",
+      "english": "Open the prompt configuration in Project Settings: UI language, config folder and export"
+    },
+    {
+      "key": "ed.prompt.copied-prompt",
+      "chinese": "已复制「{0}」提示词",
+      "english": "Copied the \"{0}\" prompt"
+    },
+    {
+      "key": "ed.prompt.copy-clipboard",
+      "chinese": "一键复制到剪贴板",
+      "english": "Copy to Clipboard"
+    },
+    {
+      "key": "ed.prompt.copy-failed-select-preview-text-manually",
+      "chinese": "复制失败，请手动选中预览内容复制",
+      "english": "Copy failed; select the preview text and copy it manually"
+    },
+    {
+      "key": "ed.prompt.current-template",
+      "chinese": "当前模板：{0}",
+      "english": "Template: {0}"
+    },
+    {
+      "key": "ed.prompt.export-config",
+      "chinese": "导出提示词配置",
+      "english": "Export Prompt Config"
+    },
+    {
+      "key": "ed.prompt.export-config-done",
+      "chinese": "已导出到 {0}",
+      "english": "Exported to {0}"
+    },
+    {
+      "key": "ed.prompt.export-config-overwrite",
+      "chinese": "会覆盖 {0} 下的 zh-Hans.prompt.json / en.prompt.json，继续？",
+      "english": "This overwrites zh-Hans.prompt.json / en.prompt.json in {0}. Continue?"
+    },
+    {
+      "key": "ed.prompt.export-config-prompt",
+      "chinese": "将把默认提示词写入 {0}（每种语言一份）；导出后当前语言立即改用这份配置。继续？",
+      "english": "This writes the default prompts to {0} (one file per language); the exported config takes effect immediately for that language. Continue?"
+    },
+    {
+      "key": "ed.prompt.fill-screen-click-again-return-default",
+      "chinese": "铺满屏幕；再点一次回到默认尺寸",
+      "english": "Fill the screen; click again to return to the default size"
+    },
+    {
+      "key": "ed.prompt.font-size",
+      "chinese": "字号",
+      "english": "Font"
+    },
+    {
+      "key": "ed.prompt.hide-show-list-left-let-preview",
+      "chinese": "收起/展开左侧列表，让预览占满整窗宽度",
+      "english": "Hide or show the list on the left and let the preview use the full window width"
+    },
+    {
+      "key": "ed.prompt.list",
+      "chinese": "列表",
+      "english": "List"
+    },
+    {
+      "key": "ed.prompt.maximize",
+      "chinese": "放大",
+      "english": "Maximize"
+    },
+    {
+      "key": "ed.prompt.paste-chatgpt-claude-any-ai-chat",
+      "chinese": "复制后直接粘贴到 ChatGPT / Claude / 通义 / 豆包等",
+      "english": "Paste it into ChatGPT / Claude / any AI chat afterwards"
+    },
+    {
+      "key": "ed.prompt.pick-entry-left-preview-right-copy",
+      "chinese": "选中左侧条目，右侧预览并一键复制",
+      "english": "Pick an entry on the left, preview it on the right, copy with one click"
+    },
+    {
+      "key": "ed.prompt.prompt-library",
+      "chinese": "提示词库",
+      "english": "Prompt Library"
+    },
+    {
+      "key": "ed.prompt.prompt-library-empty",
+      "chinese": "提示词库为空。",
+      "english": "The prompt library is empty."
+    },
+    {
+      "key": "ed.prompt.prompt-only-starting-point",
+      "chinese": "提示词只是起点",
+      "english": "A prompt is only the starting point"
+    },
+    {
+      "key": "ed.prompt.prompts",
+      "chinese": "提示词列表",
+      "english": "Prompts"
+    },
+    {
+      "key": "ed.prompt.rebuild-prompt-text-project-settings-whitelist",
+      "chinese": "重新生成提示词（工程配置或白名单变化后用）",
+      "english": "Rebuild the prompt text (after project settings or the whitelist change)"
+    },
+    {
+      "key": "ed.prompt.regenerated",
+      "chinese": "已重新生成",
+      "english": "Regenerated"
+    },
+    {
+      "key": "ed.prompt.run-validate-xml-schema-generating-fine",
+      "chinese": "生成后请运行 Validate XML Schema，再在预览与编辑窗口里微调",
+      "english": "Run Validate XML Schema after generating, then fine-tune in the preview editor"
+    },
+    {
+      "key": "ed.prompt.source-builtin",
+      "chinese": "提示词来源：默认数据",
+      "english": "Prompt source: built-in"
+    },
+    {
+      "key": "ed.prompt.source-project",
+      "chinese": "提示词来源：{0}",
+      "english": "Prompt source: {0}"
+    },
+    {
+      "key": "ed.prompt.use-case",
+      "chinese": "适用场景：{0}",
+      "english": "Use case: {0}"
+    },
+    {
+      "key": "ed.prompt.whitelist-follows-project-automatically",
+      "chinese": "组件白名单随工程自动生成",
+      "english": "The whitelist follows this project automatically"
+    },
+    {
+      "key": "ed.preset.button.description",
+      "chinese": "Image + Button + 子节点文本，targetGraphic 自动绑定",
+      "english": "Image + Button + child text, with targetGraphic auto-bound"
+    },
+    {
+      "key": "ed.preset.button.name",
+      "chinese": "按钮（Image + Button + 文本）",
+      "english": "Button (Image + Button + Text)"
+    },
+    {
+      "key": "ed.preset.empty.description",
+      "chinese": "只带 RectTransform 的空白容器",
+      "english": "Blank container with only a RectTransform"
+    },
+    {
+      "key": "ed.preset.empty.name",
+      "chinese": "空节点",
+      "english": "Empty Node"
+    },
+    {
+      "key": "ed.preset.image.description",
+      "chinese": "纯色底图容器，可再拖入 Sprite",
+      "english": "Solid-color container you can drop a Sprite into"
+    },
+    {
+      "key": "ed.preset.image.name",
+      "chinese": "图片（Image）",
+      "english": "Image"
+    },
+    {
+      "key": "ed.preset.list-item.description",
+      "chinese": "横向布局的列表行，自带 LayoutElement 尺寸约束",
+      "english": "Horizontal list row with its own LayoutElement sizing"
+    },
+    {
+      "key": "ed.preset.list-item.name",
+      "chinese": "列表项（Image + 布局 + 文本 + Button）",
+      "english": "List Item (Image + Layout + Text + Button)"
+    },
+    {
+      "key": "ed.preset.popup.description",
+      "chinese": "CanvasGroup + 半透明遮罩 + 居中面板 + 标题正文 + 确认关闭按钮",
+      "english": "CanvasGroup + translucent scrim + centered panel + title/body + confirm and close buttons"
+    },
+    {
+      "key": "ed.preset.popup.name",
+      "chinese": "弹窗（遮罩 + 居中面板 + 标题 / 正文 / 按钮）",
+      "english": "Popup (Scrim + Centered Panel + Title / Body / Buttons)"
+    },
+    {
+      "key": "ed.preset.scroll-view.description",
+      "chinese": "根 ScrollRect，Viewport 带 RectMask2D，Content 带纵向布局与自适应高度",
+      "english": "ScrollRect root with a RectMask2D viewport and a vertically laid-out, self-sizing content"
+    },
+    {
+      "key": "ed.preset.scroll-view.name",
+      "chinese": "滚动列表（ScrollRect + Viewport + Content）",
+      "english": "Scroll View (ScrollRect + Viewport + Content)"
+    },
+    {
+      "key": "ed.preset.text.description",
+      "chinese": "独立文本节点，预设字号 / 颜色 / 居中",
+      "english": "Standalone text node with preset size, color and centering"
+    },
+    {
+      "key": "ed.preset.text.name",
+      "chinese": "文本（主推文本组件）",
+      "english": "Text (preferred)"
+    },
+    {
+      "key": "ed.common.auto",
+      "chinese": "自动",
+      "english": "Auto"
+    },
+    {
+      "key": "ed.common.background",
+      "chinese": "背景",
+      "english": "Background"
+    },
+    {
+      "key": "ed.common.cancel",
+      "chinese": "取消",
+      "english": "Cancel"
+    },
+    {
+      "key": "ed.common.discard",
+      "chinese": "放弃",
+      "english": "Discard"
+    },
+    {
+      "key": "ed.common.generate-prefab",
+      "chinese": "生成 Prefab",
+      "english": "Generate Prefab"
+    },
+    {
+      "key": "ed.common.no-xml-selected",
+      "chinese": "未选择 XML",
+      "english": "No XML selected"
+    },
+    {
+      "key": "ed.common.node",
+      "chinese": "节点",
+      "english": "Node"
+    },
+    {
+      "key": "ed.common.ok",
+      "chinese": "好",
+      "english": "OK"
+    },
+    {
+      "key": "ed.common.only-where-saving-auto-generates",
+      "chinese": "只显示 {0}（保存即自动生成）",
+      "english": "Only {0}, where saving auto-generates"
+    },
+    {
+      "key": "ed.common.open-prefab",
+      "chinese": "打开 Prefab",
+      "english": "Open Prefab"
+    },
+    {
+      "key": "ed.common.ping-prefab",
+      "chinese": "定位 Prefab",
+      "english": "Ping Prefab"
+    },
+    {
+      "key": "ed.common.ping-xml",
+      "chinese": "定位 XML",
+      "english": "Ping XML"
+    },
+    {
+      "key": "ed.common.prefab-not-generated",
+      "chinese": "未生成 Prefab",
+      "english": "Prefab not generated"
+    },
+    {
+      "key": "ed.common.refresh",
+      "chinese": "刷新",
+      "english": "Refresh"
+    },
+    {
+      "key": "ed.common.resolution",
+      "chinese": "分辨率",
+      "english": "Resolution"
+    },
+    {
+      "key": "ed.common.resolution-1024x768",
+      "chinese": "1024 x 768",
+      "english": "1024 x 768"
+    },
+    {
+      "key": "ed.common.resolution-1280x720",
+      "chinese": "1280 x 720",
+      "english": "1280 x 720"
+    },
+    {
+      "key": "ed.common.resolution-1920x1080",
+      "chinese": "1920 x 1080",
+      "english": "1920 x 1080"
+    },
+    {
+      "key": "ed.common.resolution-2560x1440",
+      "chinese": "2560 x 1440",
+      "english": "2560 x 1440"
+    },
+    {
+      "key": "ed.common.resolution-auto",
+      "chinese": "自动（按内容）",
+      "english": "Auto (content)"
+    },
+    {
+      "key": "ed.common.resolution-custom",
+      "chinese": "自定义…",
+      "english": "Custom..."
+    },
+    {
+      "key": "ed.common.resolution-portrait-1080",
+      "chinese": "1080 x 1920（竖屏）",
+      "english": "1080 x 1920 (portrait)"
+    },
+    {
+      "key": "ed.common.resolution-portrait-720",
+      "chinese": "720 x 1280（竖屏）",
+      "english": "720 x 1280 (portrait)"
+    },
+    {
+      "key": "ed.common.resolution-tablet",
+      "chinese": "2360 x 1640（平板）",
+      "english": "2360 x 1640 (tablet)"
+    },
+    {
+      "key": "ed.common.schema-warning",
+      "chinese": "（{0} 条 Schema 告警）",
+      "english": " ({0} schema warning(s))"
+    },
+    {
+      "key": "ed.common.source-only",
+      "chinese": "仅源目录",
+      "english": "Source only"
+    },
+    {
+      "key": "ed.common.validate-xsd",
+      "chinese": "校验 XSD",
+      "english": "Validate XSD"
+    },
+    {
+      "key": "ed.common.wireframe",
+      "chinese": "线框",
+      "english": "Wireframe"
+    },
+    {
+      "key": "ed.common.xsd-failed-error-see-console-details",
+      "chinese": "XSD 校验失败：{0} 个错误，详见 Console。",
+      "english": "XSD failed: {0} error(s). See Console for details."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+Third-Party Notices
+===================
+
+UXML Prefab 1.0.0 / UXML Prefab Lite 1.0.0
+Last updated: 2026-12-11
+
+1. Third-party components bundled with this package
+---------------------------------------------------
+
+None. This package does not contain any third-party fonts, audio, artwork or code.
+
+
+2. Origin of the content shipped in this package
+------------------------------------------------
+
+* Samples~/UI/Source/*.xml
+  Sample layouts written by Azur for this package.
+
+* Samples~/UI/Art/*.png
+  Sample sprites (9-slice panels, buttons, icons, progress bars) drawn by Azur
+  for this package.
+
+* Samples~/UI/Preview/*.png
+  Render snapshots produced by this package's own offscreen renderer from the
+  sample XML above.
+
+
+3. Dependencies (NOT bundled with this package)
+-----------------------------------------------
+
+* com.unity.ugui 1.0.0
+  Unity package. Declared in package.json dependencies and resolved by the Unity
+  Package Manager from the Unity registry. It is not part of the submitted content.
+
+* TextMeshPro (optional)
+  Only used through reflection when the package is already installed in the
+  project. Not bundled and not a required dependency.
+
+
+4. Statement
+------------
+
+This package contains no content under licenses that require attribution in
+commercial products (for example Apache 2.0, Creative Commons, GPL or LGPL).
+
+If you believe a component is missing from this list, contact azur.devlab@gmail.com.

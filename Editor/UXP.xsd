@@ -1,0 +1,857 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UXP.xsd
+  XML -> UGUI Prefab 规范的编辑期 Schema。
+
+  用法：
+    * 本文件随插件分发在 Assets/Editor/UXPCompiler/（UPM 包在 Packages/<id>/Editor/）。
+    * Rider / VS Code（Red Hat XML）会读取 XML 根节点上的 xsi:noNamespaceSchemaLocation
+      自动关联；从 Assets/UI/Source/ 到本文件的相对路径是
+      ../../Editor/UXPCompiler/UXP.xsd。
+    * 也可以在 IDE 的 XML Schema 设置里手动把本文件映射到 Assets/UI/Source/*.xml。
+
+  说明：
+    * 这里描述的是“结构 + 常用属性 + 枚举”，用于补全和拼写检查。
+    * 组件元素允许 anyAttribute，方便转换器扩展新属性；未知属性仍以转换器的
+      [UXPCompiler] Warning 为准。
+    * AI 读者请优先看同目录的 AI_SPEC.md（单一入口规格）；详细格式见 README.md 第 3 节。
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:annotation>
+    <xs:documentation>
+      UGUI XML spec. Root: &lt;Prefab&gt;. Children: &lt;Node&gt;.
+      Node children: nested &lt;Node&gt; or component elements.
+    </xs:documentation>
+  </xs:annotation>
+
+  <!-- ===================================================================== -->
+  <!-- Simple types                                                           -->
+  <!-- ===================================================================== -->
+
+  <!-- 模板变量占位符：$name 或 ${name}，由 <Vars> 在生成时替换。
+       带类型约束的属性（颜色 / 向量 / 数字）用 union 放行占位符，否则 <Style> 里
+       写 fontSize="$titleSize" 会被 Schema 判为非法（生成阶段才替换，校验阶段还没有值）。 -->
+  <xs:simpleType name="TemplateToken">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\s*\$\{[A-Za-z_][A-Za-z0-9_.]*\}\s*|\s*\$[A-Za-z_][A-Za-z0-9_.]*\s*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Vector2Value">
+    <xs:union memberTypes="TemplateToken">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:pattern value="\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*,\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+
+  <xs:simpleType name="Vector3Value">
+    <xs:union memberTypes="TemplateToken">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:pattern value="\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*,\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*,\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+
+  <xs:simpleType name="Vector4Value">
+    <xs:union memberTypes="TemplateToken">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:pattern value="\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*,\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*,\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*,\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+
+  <xs:simpleType name="QuaternionValue">
+    <xs:annotation>
+      <xs:documentation>
+        四元数：3 个数按欧拉角（度）解析，4 个数按 x,y,z,w 原始四元数解析。
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*(,\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*){2,3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RectValue">
+    <xs:union memberTypes="TemplateToken">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:pattern value="\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*,\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*,\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*,\s*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+
+  <xs:simpleType name="RectOffsetValue">
+    <xs:union memberTypes="TemplateToken">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:pattern value="\s*-?[0-9]+\s*(,\s*-?[0-9]+\s*){0,3}"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+
+  <xs:simpleType name="ColorValue">
+    <xs:union memberTypes="TemplateToken">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:pattern value="\s*(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[0-9]+(\.[0-9]+)?\s*,\s*[0-9]+(\.[0-9]+)?\s*,\s*[0-9]+(\.[0-9]+)?(\s*,\s*[0-9]+(\.[0-9]+)?)?)\s*"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+
+  <xs:simpleType name="IntOrTemplate">
+    <xs:union memberTypes="xs:int TemplateToken"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="FloatOrTemplate">
+    <xs:union memberTypes="xs:float TemplateToken"/>
+  </xs:simpleType>
+
+
+  <xs:simpleType name="AssetReference">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\s*@Assets/.+\s*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TextAnchorValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UpperLeft"/>
+      <xs:enumeration value="UpperCenter"/>
+      <xs:enumeration value="UpperRight"/>
+      <xs:enumeration value="MiddleLeft"/>
+      <xs:enumeration value="MiddleCenter"/>
+      <xs:enumeration value="MiddleRight"/>
+      <xs:enumeration value="LowerLeft"/>
+      <xs:enumeration value="LowerCenter"/>
+      <xs:enumeration value="LowerRight"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FontStyleValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Normal"/>
+      <xs:enumeration value="Bold"/>
+      <xs:enumeration value="Italic"/>
+      <xs:enumeration value="BoldAndItalic"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="HorizontalWrapValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Wrap"/>
+      <xs:enumeration value="Overflow"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="VerticalWrapValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Truncate"/>
+      <xs:enumeration value="Overflow"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ImageTypeValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Simple"/>
+      <xs:enumeration value="Sliced"/>
+      <xs:enumeration value="Tiled"/>
+      <xs:enumeration value="Filled"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ImageFillMethodValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Horizontal"/>
+      <xs:enumeration value="Vertical"/>
+      <xs:enumeration value="Radial90"/>
+      <xs:enumeration value="Radial180"/>
+      <xs:enumeration value="Radial360"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TransitionValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None"/>
+      <xs:enumeration value="ColorTint"/>
+      <xs:enumeration value="SpriteSwap"/>
+      <xs:enumeration value="Animation"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FitModeValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unconstrained"/>
+      <xs:enumeration value="MinSize"/>
+      <xs:enumeration value="PreferredSize"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="GridCornerValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UpperLeft"/>
+      <xs:enumeration value="UpperRight"/>
+      <xs:enumeration value="LowerLeft"/>
+      <xs:enumeration value="LowerRight"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="GridAxisValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Horizontal"/>
+      <xs:enumeration value="Vertical"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="GridConstraintValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Flexible"/>
+      <xs:enumeration value="FixedColumnCount"/>
+      <xs:enumeration value="FixedRowCount"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TmpAlignmentValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="TopLeft"/>
+      <xs:enumeration value="Top"/>
+      <xs:enumeration value="TopRight"/>
+      <xs:enumeration value="Left"/>
+      <xs:enumeration value="Center"/>
+      <xs:enumeration value="Right"/>
+      <xs:enumeration value="BottomLeft"/>
+      <xs:enumeration value="Bottom"/>
+      <xs:enumeration value="BottomRight"/>
+      <xs:enumeration value="BaselineLeft"/>
+      <xs:enumeration value="Baseline"/>
+      <xs:enumeration value="BaselineRight"/>
+      <xs:enumeration value="MidlineLeft"/>
+      <xs:enumeration value="Midline"/>
+      <xs:enumeration value="MidlineRight"/>
+      <xs:enumeration value="CaplineLeft"/>
+      <xs:enumeration value="Capline"/>
+      <xs:enumeration value="CaplineRight"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TmpFontStyleValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Normal"/>
+      <xs:enumeration value="Bold"/>
+      <xs:enumeration value="Italic"/>
+      <xs:enumeration value="BoldAndItalic"/>
+      <xs:enumeration value="Underline"/>
+      <xs:enumeration value="LowerCase"/>
+      <xs:enumeration value="UpperCase"/>
+      <xs:enumeration value="SmallCaps"/>
+      <xs:enumeration value="Strikethrough"/>
+      <xs:enumeration value="Superscript"/>
+      <xs:enumeration value="Subscript"/>
+      <xs:enumeration value="Highlight"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===================================================================== -->
+  <!-- 模板复用 / 变量 / 样式                                                   -->
+  <!-- ===================================================================== -->
+
+  <xs:element name="Include">
+    <xs:annotation>
+      <xs:documentation>
+        引入另一个 XML 的顶层 &lt;Node&gt;。src 相对当前文件，也可写 Assets/... 绝对资产路径。
+        被引入的节点在双向编辑器里只读。
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:attribute name="src" type="xs:string" use="required"/>
+      <xs:anyAttribute processContents="lax"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Vars">
+    <xs:annotation>
+      <xs:documentation>变量表；属性值里用 $name 或 ${name} 引用，$$ 表示字面 $。</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Var" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="name" type="xs:string" use="required"/>
+            <xs:attribute name="value" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Style">
+    <xs:annotation>
+      <xs:documentation>
+        节点样式预设。子元素名对应组件元素（如 RectTransform / TextMeshProUGUI），
+        其中的属性会合并进节点上同名组件元素；节点显式写的属性优先。
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+      </xs:sequence>
+      <xs:attribute name="name" type="xs:string" use="required"/>
+      <xs:attribute name="basedOn" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ===================================================================== -->
+  <!-- Root / Node                                                            -->
+  <!-- ===================================================================== -->
+
+  <xs:element name="Prefab">
+    <xs:annotation>
+      <xs:documentation>
+        Root element. Exactly one top-level &lt;Node&gt; becomes the prefab root;
+        multiple top-level nodes are wrapped in an auto container.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element ref="Node"/>
+        <xs:element ref="Include"/>
+        <xs:element ref="Vars"/>
+        <xs:element ref="Style"/>
+      </xs:choice>
+      <xs:attribute name="name" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>Display name / fallback output file name.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="path" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>
+            Prefab 输出路径，例如 Assets/UI/Generated/MainMenu.prefab。
+            必须位于 Assets/ 下，并以 .prefab 结尾。
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:anyAttribute processContents="lax"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Node">
+    <xs:annotation>
+      <xs:documentation>
+        A GameObject. Children are nested &lt;Node&gt; elements and/or component
+        elements such as &lt;RectTransform&gt; and &lt;Image&gt;.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element ref="Node"/>
+        <xs:element ref="Include"/>
+        <xs:element ref="RectTransform"/>
+        <xs:element ref="CanvasRenderer"/>
+        <xs:element ref="CanvasGroup"/>
+        <xs:element ref="HorizontalLayoutGroup"/>
+        <xs:element ref="VerticalLayoutGroup"/>
+        <xs:element ref="GridLayoutGroup"/>
+        <xs:element ref="ContentSizeFitter"/>
+        <xs:element ref="AspectRatioFitter"/>
+        <xs:element ref="LayoutElement"/>
+        <xs:element ref="Text"/>
+        <xs:element ref="Image"/>
+        <xs:element ref="RawImage"/>
+        <xs:element ref="Shadow"/>
+        <xs:element ref="Outline"/>
+        <xs:element ref="Mask"/>
+        <xs:element ref="RectMask2D"/>
+        <xs:element ref="Button"/>
+        <xs:element ref="Toggle"/>
+        <xs:element ref="ToggleGroup"/>
+        <xs:element ref="Slider"/>
+        <xs:element ref="Scrollbar"/>
+        <xs:element ref="Dropdown"/>
+        <xs:element ref="TMP_Dropdown"/>
+        <xs:element ref="InputField"/>
+        <xs:element ref="TMP_InputField"/>
+        <xs:element ref="Selectable"/>
+        <xs:element ref="EventTrigger"/>
+        <xs:element ref="ScrollRect"/>
+        <xs:element ref="TextMeshProUGUI"/>
+        <xs:element ref="TextMeshPro"/>
+      </xs:choice>
+      <xs:attribute name="name" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>
+            GameObject name. Keep sibling names unique for stable prefab fileIDs.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="type" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>
+            Comma-separated component list, e.g. "RectTransform,Image,Button".
+            Component child elements also mount their component implicitly.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="id" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>
+            引用锚点，全文档唯一，只用字母 / 数字 / 下划线 / 连字符。
+            其它节点写 @ref:#id 即可精确指向本节点，避免重名歧义。
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="active" type="xs:boolean">
+        <xs:annotation>
+          <xs:documentation>
+            默认激活状态，缺省为 true。false 时生成 SetActive(false) 的节点，
+            常用于默认隐藏的面板、红点与弹窗。
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="layer" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>层名或 0~31 的数字，例如 "UI"；未定义时保持 Default。</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="prefab" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>
+            嵌套现成 Prefab：@Assets/.../Widget.prefab。该节点不再解析 type / 组件元素 / 子节点，
+            需要改结构请编辑源 Prefab。
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="style" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>引用 &lt;Prefab&gt; 下 &lt;Style name="..."&gt; 预设的属性集合。</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="tag" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>GameObject tag; must already exist in the project's Tag Manager.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="hideFlags" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>
+            HideFlags 名称，多个用逗号分隔（如 DontSaveInEditor,DontSaveInBuild）。
+            不要写 HideAndDontSave / HideInHierarchy，否则节点可能不会进入生成的 Prefab。
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:anyAttribute processContents="lax"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ===================================================================== -->
+  <!-- Transform / layout                                                     -->
+  <!-- ===================================================================== -->
+
+  <xs:element name="RectTransform" type="RectTransformType">
+    <xs:annotation>
+      <xs:documentation>RectTransform anchors, size and local transform.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+
+  <xs:complexType name="RectTransformType">
+    <xs:attribute name="anchorMin" type="Vector2Value">
+      <xs:annotation><xs:documentation>Normalized anchor min, e.g. "0.5,0.5".</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="anchorMax" type="Vector2Value">
+      <xs:annotation><xs:documentation>Normalized anchor max, e.g. "1,1".</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="anchoredPosition" type="Vector2Value">
+      <xs:annotation><xs:documentation>Position relative to anchors, in pixels.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="anchoredPosition3D" type="Vector3Value"/>
+    <xs:attribute name="sizeDelta" type="Vector2Value">
+      <xs:annotation><xs:documentation>Size when anchors are not stretched, in pixels.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="offsetMin" type="Vector2Value">
+      <xs:annotation><xs:documentation>Lower-left offset when stretched.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="offsetMax" type="Vector2Value">
+      <xs:annotation><xs:documentation>Upper-right offset when stretched.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="pivot" type="Vector2Value">
+      <xs:annotation><xs:documentation>Normalized pivot, e.g. "0.5,0.5".</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="localPosition" type="Vector3Value"/>
+    <xs:attribute name="localScale" type="Vector3Value"/>
+    <xs:attribute name="localEulerAngles" type="Vector3Value"/>
+    <xs:attribute name="localRotation" type="QuaternionValue"/>
+    <xs:attribute name="position" type="Vector3Value"/>
+    <xs:attribute name="eulerAngles" type="Vector3Value"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="CanvasRenderer" type="CanvasRendererType">
+    <xs:annotation>
+      <xs:documentation>Usually added automatically by Graphic components.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+
+  <xs:complexType name="CanvasRendererType">
+    <xs:attribute name="cullTransparentMesh" type="xs:boolean"/>
+    <xs:attribute name="hasPopInstruction" type="xs:boolean"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="CanvasGroup" type="CanvasGroupType"/>
+
+  <xs:complexType name="CanvasGroupType">
+    <xs:attribute name="alpha" type="FloatOrTemplate"/>
+    <xs:attribute name="interactable" type="xs:boolean"/>
+    <xs:attribute name="blocksRaycasts" type="xs:boolean"/>
+    <xs:attribute name="ignoreParentGroups" type="xs:boolean"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="HorizontalLayoutGroup" type="HorizontalLayoutGroupType"/>
+  <xs:element name="VerticalLayoutGroup" type="VerticalLayoutGroupType"/>
+
+  <xs:complexType name="HorizontalLayoutGroupType">
+    <xs:attribute name="spacing" type="FloatOrTemplate"/>
+    <xs:attribute name="padding" type="RectOffsetValue"/>
+    <xs:attribute name="childAlignment" type="TextAnchorValue"/>
+    <xs:attribute name="childControlWidth" type="xs:boolean"/>
+    <xs:attribute name="childControlHeight" type="xs:boolean"/>
+    <xs:attribute name="childForceExpandWidth" type="xs:boolean"/>
+    <xs:attribute name="childForceExpandHeight" type="xs:boolean"/>
+    <xs:attribute name="childScaleWidth" type="xs:boolean"/>
+    <xs:attribute name="childScaleHeight" type="xs:boolean"/>
+    <xs:attribute name="reverseArrangement" type="xs:boolean"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:complexType name="VerticalLayoutGroupType">
+    <xs:attribute name="spacing" type="FloatOrTemplate"/>
+    <xs:attribute name="padding" type="RectOffsetValue"/>
+    <xs:attribute name="childAlignment" type="TextAnchorValue"/>
+    <xs:attribute name="childControlWidth" type="xs:boolean"/>
+    <xs:attribute name="childControlHeight" type="xs:boolean"/>
+    <xs:attribute name="childForceExpandWidth" type="xs:boolean"/>
+    <xs:attribute name="childForceExpandHeight" type="xs:boolean"/>
+    <xs:attribute name="childScaleWidth" type="xs:boolean"/>
+    <xs:attribute name="childScaleHeight" type="xs:boolean"/>
+    <xs:attribute name="reverseArrangement" type="xs:boolean"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="GridLayoutGroup" type="GridLayoutGroupType"/>
+
+  <xs:complexType name="GridLayoutGroupType">
+    <xs:attribute name="cellSize" type="Vector2Value"/>
+    <xs:attribute name="spacing" type="Vector2Value"/>
+    <xs:attribute name="padding" type="RectOffsetValue"/>
+    <xs:attribute name="childAlignment" type="TextAnchorValue"/>
+    <xs:attribute name="startCorner" type="GridCornerValue"/>
+    <xs:attribute name="startAxis" type="GridAxisValue"/>
+    <xs:attribute name="constraint" type="GridConstraintValue"/>
+    <xs:attribute name="constraintCount" type="xs:int"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="ContentSizeFitter" type="ContentSizeFitterType"/>
+
+  <xs:complexType name="ContentSizeFitterType">
+    <xs:attribute name="horizontalFit" type="FitModeValue"/>
+    <xs:attribute name="verticalFit" type="FitModeValue"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="LayoutElement" type="LayoutElementType"/>
+
+  <xs:complexType name="LayoutElementType">
+    <xs:attribute name="minWidth" type="xs:float"/>
+    <xs:attribute name="minHeight" type="xs:float"/>
+    <xs:attribute name="preferredWidth" type="xs:float"/>
+    <xs:attribute name="preferredHeight" type="xs:float"/>
+    <xs:attribute name="flexibleWidth" type="xs:float"/>
+    <xs:attribute name="flexibleHeight" type="xs:float"/>
+    <xs:attribute name="ignoreLayout" type="xs:boolean"/>
+    <xs:attribute name="layoutPriority" type="xs:int"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <!-- ===================================================================== -->
+  <!-- Graphics / interaction                                                 -->
+  <!-- ===================================================================== -->
+
+  <xs:element name="Text" type="TextType"/>
+
+  <xs:complexType name="TextType">
+    <xs:attribute name="text" type="xs:string"/>
+    <xs:attribute name="textKey" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>Language-table key. When Settings.LanguageTable is set, the build replaces
+text with the value of this key in the configured language column.
+Output text is generated, not written back to the source XML.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="font" type="AssetReference"/>
+    <xs:attribute name="material" type="AssetReference"/>
+    <xs:attribute name="fontSize" type="IntOrTemplate"/>
+    <xs:attribute name="fontStyle" type="FontStyleValue"/>
+    <xs:attribute name="alignment" type="TextAnchorValue"/>
+    <xs:attribute name="alignByGeometry" type="xs:boolean"/>
+    <xs:attribute name="color" type="ColorValue"/>
+    <xs:attribute name="raycastTarget" type="xs:boolean"/>
+    <xs:attribute name="supportRichText" type="xs:boolean"/>
+    <xs:attribute name="resizeTextForBestFit" type="xs:boolean"/>
+    <xs:attribute name="resizeTextMinSize" type="xs:int"/>
+    <xs:attribute name="resizeTextMaxSize" type="xs:int"/>
+    <xs:attribute name="horizontalOverflow" type="HorizontalWrapValue"/>
+    <xs:attribute name="verticalOverflow" type="VerticalWrapValue"/>
+    <xs:attribute name="lineSpacing" type="xs:float"/>
+    <xs:attribute name="maskable" type="xs:boolean"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="Image" type="ImageType"/>
+
+  <xs:complexType name="ImageType">
+    <xs:attribute name="sprite" type="AssetReference">
+      <xs:annotation>
+        <xs:documentation>@Assets/... path; sprite texture must be imported as Sprite (2D and UI).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="overrideSprite" type="AssetReference"/>
+    <xs:attribute name="material" type="AssetReference"/>
+    <xs:attribute name="color" type="ColorValue"/>
+    <xs:attribute name="type" type="ImageTypeValue">
+      <xs:annotation><xs:documentation>Sliced requires a sprite Border, otherwise Unity warns.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="fillMethod" type="ImageFillMethodValue"/>
+    <xs:attribute name="fillAmount" type="FloatOrTemplate"/>
+    <xs:attribute name="fillClockwise" type="xs:boolean"/>
+    <xs:attribute name="fillCenter" type="xs:boolean"/>
+    <xs:attribute name="fillOrigin" type="xs:int"/>
+    <xs:attribute name="preserveAspect" type="xs:boolean"/>
+    <xs:attribute name="raycastTarget" type="xs:boolean"/>
+    <xs:attribute name="maskable" type="xs:boolean"/>
+    <xs:attribute name="pixelsPerUnitMultiplier" type="xs:float"/>
+    <xs:attribute name="useSpriteMesh" type="xs:boolean"/>
+    <xs:attribute name="alphaHitTestMinimumThreshold" type="xs:float"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="Button" type="ButtonType"/>
+
+  <xs:complexType name="ButtonType">
+    <xs:attribute name="interactable" type="xs:boolean"/>
+    <xs:attribute name="transition" type="TransitionValue"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="RawImage" type="RawImageType"/>
+
+  <xs:complexType name="RawImageType">
+    <xs:attribute name="texture" type="AssetReference"/>
+    <xs:attribute name="material" type="AssetReference"/>
+    <xs:attribute name="color" type="ColorValue"/>
+    <xs:attribute name="uvRect" type="RectValue"/>
+    <xs:attribute name="raycastTarget" type="xs:boolean"/>
+    <xs:attribute name="maskable" type="xs:boolean"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="Shadow" type="ShadowType"/>
+  <xs:element name="Outline" type="ShadowType"/>
+
+  <xs:complexType name="ShadowType">
+    <xs:attribute name="effectColor" type="ColorValue"/>
+    <xs:attribute name="effectDistance" type="Vector2Value"/>
+    <xs:attribute name="useGraphicAlpha" type="xs:boolean"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="Mask" type="MaskType"/>
+  <xs:element name="RectMask2D" type="RectMask2DType"/>
+
+  <xs:complexType name="MaskType">
+    <xs:attribute name="showMaskGraphic" type="xs:boolean"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:complexType name="RectMask2DType">
+    <xs:attribute name="padding" type="RectOffsetValue"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="Toggle" type="ToggleType"/>
+  <xs:element name="ToggleGroup" type="ToggleGroupType"/>
+
+  <xs:complexType name="ToggleType">
+    <xs:attribute name="isOn" type="xs:boolean"/>
+    <xs:attribute name="interactable" type="xs:boolean"/>
+    <xs:attribute name="transition" type="TransitionValue"/>
+    <xs:attribute name="toggleTransition" type="xs:string"/>
+    <xs:attribute name="graphic" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>支持 @ref:节点名 形式的跨节点引用（勾选标记节点）。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="group" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>@ref:节点名，指向 ToggleGroup。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:complexType name="ToggleGroupType">
+    <xs:attribute name="allowSwitchOff" type="xs:boolean"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="Slider" type="SliderType"/>
+  <xs:element name="Scrollbar" type="ScrollbarType"/>
+
+  <xs:complexType name="SliderType">
+    <xs:attribute name="minValue" type="FloatOrTemplate"/>
+    <xs:attribute name="maxValue" type="FloatOrTemplate"/>
+    <xs:attribute name="value" type="FloatOrTemplate"/>
+    <xs:attribute name="wholeNumbers" type="xs:boolean"/>
+    <xs:attribute name="direction" type="xs:string"/>
+    <xs:attribute name="interactable" type="xs:boolean"/>
+    <xs:attribute name="transition" type="TransitionValue"/>
+    <xs:attribute name="fillRect" type="xs:string"/>
+    <xs:attribute name="handleRect" type="xs:string"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:complexType name="ScrollbarType">
+    <xs:attribute name="value" type="xs:float"/>
+    <xs:attribute name="size" type="xs:float"/>
+    <xs:attribute name="numberOfSteps" type="xs:int"/>
+    <xs:attribute name="direction" type="xs:string"/>
+    <xs:attribute name="interactable" type="xs:boolean"/>
+    <xs:attribute name="handleRect" type="xs:string"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="Dropdown" type="DropdownType"/>
+  <xs:element name="TMP_Dropdown" type="DropdownType"/>
+  <xs:element name="InputField" type="InputFieldType"/>
+  <xs:element name="TMP_InputField" type="InputFieldType"/>
+
+  <xs:complexType name="DropdownType">
+    <xs:annotation>
+      <xs:documentation>TMP_Dropdown 优先；旧版 Dropdown 仅兼容。</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="value" type="xs:int"/>
+    <xs:attribute name="interactable" type="xs:boolean"/>
+    <xs:attribute name="transition" type="TransitionValue"/>
+    <xs:attribute name="template" type="xs:string"/>
+    <xs:attribute name="captionText" type="xs:string"/>
+    <xs:attribute name="itemText" type="xs:string"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:complexType name="InputFieldType">
+    <xs:attribute name="text" type="xs:string"/>
+    <xs:attribute name="characterLimit" type="xs:int"/>
+    <xs:attribute name="contentType" type="xs:string"/>
+    <xs:attribute name="lineType" type="xs:string"/>
+    <xs:attribute name="interactable" type="xs:boolean"/>
+    <xs:attribute name="transition" type="TransitionValue"/>
+    <xs:attribute name="textComponent" type="xs:string"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="Selectable" type="SelectableType"/>
+  <xs:element name="EventTrigger" type="EmptyComponentType"/>
+
+  <xs:complexType name="SelectableType">
+    <xs:attribute name="interactable" type="xs:boolean"/>
+    <xs:attribute name="transition" type="TransitionValue"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:complexType name="EmptyComponentType">
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="AspectRatioFitter" type="AspectRatioFitterType"/>
+
+  <xs:complexType name="AspectRatioFitterType">
+    <xs:attribute name="aspectMode" type="xs:string"/>
+    <xs:attribute name="aspectRatio" type="xs:float"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <xs:element name="ScrollRect" type="ScrollRectType"/>
+
+  <xs:complexType name="ScrollRectType">
+    <xs:annotation>
+      <xs:documentation>
+        viewport / content 未显式配置时按约定自动绑定：Viewport 子节点（或首个带裁剪的子节点）
+        与 Viewport 下的 Content 子节点。
+      </xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="horizontal" type="xs:boolean"/>
+    <xs:attribute name="vertical" type="xs:boolean"/>
+    <xs:attribute name="movementType" type="xs:string"/>
+    <xs:attribute name="elasticity" type="xs:float"/>
+    <xs:attribute name="inertia" type="xs:boolean"/>
+    <xs:attribute name="decelerationRate" type="xs:float"/>
+    <xs:attribute name="scrollSensitivity" type="xs:float"/>
+    <xs:attribute name="viewport" type="xs:string"/>
+    <xs:attribute name="content" type="xs:string"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+
+  <!-- ===================================================================== -->
+  <!-- Optional TextMeshPro (only if the package is installed)                -->
+  <!-- ===================================================================== -->
+
+  <xs:element name="TextMeshProUGUI" type="TmpTextType">
+    <xs:annotation>
+      <xs:documentation>Only available when com.unity.textmeshpro is installed and imported.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="TextMeshPro" type="TmpTextType"/>
+
+  <xs:complexType name="TmpTextType">
+    <xs:attribute name="text" type="xs:string"/>
+    <xs:attribute name="textKey" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>Language-table key; same behaviour as Text's textKey.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="font" type="AssetReference"/>
+    <xs:attribute name="fontSize" type="FloatOrTemplate"/>
+    <xs:attribute name="fontSizeMin" type="xs:float"/>
+    <xs:attribute name="fontSizeMax" type="xs:float"/>
+    <xs:attribute name="enableAutoSizing" type="xs:boolean"/>
+    <xs:attribute name="fontStyle" type="TmpFontStyleValue"/>
+    <xs:attribute name="alignment" type="TmpAlignmentValue"/>
+    <xs:attribute name="color" type="ColorValue"/>
+    <xs:attribute name="alpha" type="FloatOrTemplate"/>
+    <xs:attribute name="raycastTarget" type="xs:boolean"/>
+    <xs:attribute name="maskable" type="xs:boolean"/>
+    <xs:attribute name="richText" type="xs:boolean"/>
+    <xs:attribute name="enableWordWrapping" type="xs:boolean"/>
+    <xs:attribute name="characterSpacing" type="xs:float"/>
+    <xs:attribute name="wordSpacing" type="xs:float"/>
+    <xs:attribute name="lineSpacing" type="xs:float"/>
+    <xs:attribute name="paragraphSpacing" type="xs:float"/>
+    <xs:attribute name="margin" type="Vector4Value"/>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+</xs:schema>
