@@ -98,7 +98,7 @@ Assets/UXMLPrefabLite/
 ├── Documentation~/
 │   ├── UserGuide.md                 # 语法 / 预览 / 排错
 │   └── AIPromptSpec.md              # 可直接复制给 AI 的提示词
-├── Samples~/UI/{Source,Fragments,Art}
+├── Samples~/UI/{Demo.unity,Source,Generated,Art}
 └── Editor/
     ├── Azur.UXP.Lite.Editor.asmdef
     ├── UXP.xsd
